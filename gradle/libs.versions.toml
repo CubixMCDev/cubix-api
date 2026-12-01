@@ -26,6 +26,9 @@ testcontainers = "2.0.5"
 viaversion = "5.12.2"
 # renovate: datasource=github-releases depName=ViaVersion/ViaBackwards
 viabackwards = "5.12.2"
+# Passerelle Bedrock du proxy (download.geysermc.org) : « version-build », mis à jour à la main.
+geyser = "2.12.1-1317"
+floodgate = "2.2.5-141"
 
 [libraries]
 minestom = { module = "net.minestom:minestom", version.ref = "minestom" }
