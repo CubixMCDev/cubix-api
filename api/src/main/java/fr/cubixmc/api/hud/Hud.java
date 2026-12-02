@@ -1,6 +1,7 @@
 package fr.cubixmc.api.hud;
 
 import fr.cubixmc.api.player.CubixPlayer;
+import fr.cubixmc.api.rank.Rank;
 import fr.cubixmc.api.world.Position;
 import java.util.List;
 import net.kyori.adventure.text.Component;
@@ -59,4 +60,16 @@ public interface Hud {
 
     /** Le joueur a-t-il le pack (la boussole lui est visible) ? */
     boolean equipped(CubixPlayer player);
+
+    /**
+     * Lance {@code action} quand le pack du joueur est chargé (tout de suite s'il l'est déjà), au
+     * plus tard après quelques secondes sans lui (refusé, Bedrock). Pour un message d'arrivée qui
+     * porte des dessins du pack. Sur le thread de jeu ; rien si le joueur est parti.
+     */
+    void whenReady(CubixPlayer player, Runnable action);
+
+    /** Un grade tel que {@code viewer} doit le voir : en badge s'il a le pack, en texte sinon. */
+    default Component rank(CubixPlayer viewer, Rank rank) {
+        return equipped(viewer) ? rank.badge() : rank.display();
+    }
 }

@@ -35,8 +35,16 @@ public final class Preference<T> {
     /** Suivre le chef de son groupe quand il change de serveur. */
     public static final Preference<Boolean> PARTY_FOLLOW = bool("party-follow", true);
 
-    /** Voir les autres joueurs au hub. */
-    public static final Preference<Boolean> SHOW_PLAYERS = bool("show-players", true);
+    /**
+     * Qui il voit au hub : tout le monde, ses amis seulement, personne (le staff reste visible).
+     * L'ancienne valeur oui/non se lit encore.
+     */
+    public static final Preference<Allowed> SHOW_PLAYERS =
+            new Preference<>("show-players", Allowed.EVERYONE, List.of(Allowed.values()), raw -> switch (raw.strip()) {
+                case "true" -> Optional.of(Allowed.EVERYONE);
+                case "false" -> Optional.of(Allowed.NOBODY);
+                default -> parseAllowed(raw);
+            });
 
     /** Effets de sang en jeu. */
     public static final Preference<Boolean> BLOOD = bool("blood", true);
@@ -70,13 +78,15 @@ public final class Preference<T> {
     }
 
     private static Preference<Allowed> allowed(String key, Allowed fallback) {
-        return new Preference<>(key, fallback, List.of(Allowed.values()), raw -> {
-            try {
-                return Optional.of(Allowed.valueOf(raw.toUpperCase(Locale.ROOT)));
-            } catch (IllegalArgumentException e) {
-                return Optional.empty();
-            }
-        });
+        return new Preference<>(key, fallback, List.of(Allowed.values()), Preference::parseAllowed);
+    }
+
+    private static Optional<Allowed> parseAllowed(String raw) {
+        try {
+            return Optional.of(Allowed.valueOf(raw.strip().toUpperCase(Locale.ROOT)));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
     }
 
     public String key() {

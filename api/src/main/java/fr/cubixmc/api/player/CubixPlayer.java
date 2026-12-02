@@ -10,6 +10,7 @@ import fr.cubixmc.api.sidebar.Sidebar;
 import fr.cubixmc.api.world.Position;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -126,10 +127,22 @@ public interface CubixPlayer extends Audience {
     <T> CompletableFuture<Void> setPreference(Preference<T> preference, T value);
 
     /** Cache (ou montre à nouveau) les autres joueurs à ses yeux, sur ce serveur. Le staff reste visible. */
-    void setPlayersHidden(boolean hidden);
+    default void setPlayersHidden(boolean hidden) {
+        setShownPlayers(hidden ? Preference.Allowed.NOBODY : Preference.Allowed.EVERYONE, Set.of());
+    }
 
-    /** Les autres joueurs lui sont-ils cachés ? */
-    boolean playersHidden();
+    /** Les autres joueurs lui sont-ils cachés (tous, ou tous sauf ses amis) ? */
+    default boolean playersHidden() {
+        return shownPlayers() != Preference.Allowed.EVERYONE;
+    }
+
+    /**
+     * Qui il voit parmi les autres joueurs, sur ce serveur : tout le monde, ses amis seulement
+     * ({@code friends}, à donner avec {@code FRIENDS}), personne. Le staff reste visible.
+     */
+    void setShownPlayers(Preference.Allowed shown, Set<UUID> friends);
+
+    Preference.Allowed shownPlayers();
 
     /**
      * Pose une question dans le chat (ferme le menu ouvert) : sa réponse suivante est captée, jamais

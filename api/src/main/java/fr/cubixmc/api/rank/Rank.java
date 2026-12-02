@@ -25,6 +25,14 @@ public interface Rank {
         return Component.text(displayName(), color()).decoration(TextDecoration.BOLD, bold());
     }
 
+    /**
+     * Le grade en badge du pack (capitales blanches sur un fond de sa couleur). Ne s'affiche bien
+     * qu'avec le pack : préférer {@code Hud.rank(viewer, rank)}, qui choisit pour le joueur.
+     */
+    default Component badge() {
+        return display();
+    }
+
     /** Ce grade a-t-il autorité sur {@code other} (sanction, changement de grade) ? */
     default boolean outranks(Rank other) {
         return power() > other.power();
