@@ -56,6 +56,12 @@ public interface Progress {
      */
     void record(CubixPlayer player, String game, String action, int amount);
 
+    /**
+     * Donne de l'expérience (fin de partie) : niveaux et succès de niveau suivent, le joueur est
+     * prévenu d'une montée de niveau. En arrière-plan ; ne bloque jamais.
+     */
+    void giveExperience(CubixPlayer player, int xp);
+
     /** Les quêtes du jour (les mêmes pour tout le réseau), et l'avancement du joueur. */
     CompletableFuture<List<QuestState>> quests(CubixPlayer player);
 

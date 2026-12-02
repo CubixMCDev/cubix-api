@@ -21,4 +21,14 @@ public interface Npcs {
      * @param onClick appelé au clic droit, sur le thread de jeu
      */
     Npc spawn(Position position, Icon look, Component name, Consumer<CubixPlayer> onClick);
+
+    /**
+     * Fait apparaître une créature qui sert de personnage (un marchand) : immobile, invulnérable,
+     * muette, insensible aux explosions.
+     *
+     * @param position où elle se tient, et son regard ({@code yaw})
+     * @param name le nom au-dessus, le même pour tous
+     * @param onClick appelé au clic droit, sur le thread de jeu
+     */
+    Npc spawnMob(Position position, float yaw, Mob mob, Component name, Consumer<CubixPlayer> onClick);
 }

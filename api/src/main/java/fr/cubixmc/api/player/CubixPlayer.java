@@ -1,6 +1,8 @@
 package fr.cubixmc.api.player;
 
 import fr.cubixmc.api.economy.Wallet;
+import fr.cubixmc.api.item.PlayerInventory;
+import fr.cubixmc.api.item.Storage;
 import fr.cubixmc.api.menu.Menu;
 import fr.cubixmc.api.menu.MenuView;
 import fr.cubixmc.api.rank.Rank;
@@ -13,6 +15,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -104,6 +107,9 @@ public interface CubixPlayer extends Audience {
     /** Le téléporte sur ce serveur, en gardant son regard. */
     void teleport(Position position);
 
+    /** Le téléporte sur ce serveur, tourné dans cette direction (0 : vers le sud, 90 : vers l'ouest). */
+    void teleport(Position position, float yaw);
+
     /** Le ramène au point d'apparition du serveur. */
     void teleportToSpawn();
 
@@ -141,4 +147,55 @@ public interface CubixPlayer extends Audience {
 
     /** Remplit la barre d'expérience : le niveau affiché et la progression (0 à 1). */
     void showExperience(int level, float progress);
+
+    // --- En jeu ---
+
+    GameMode gameMode();
+
+    void setGameMode(GameMode mode);
+
+    /** Son inventaire (barre rapide, armure…). */
+    PlayerInventory inventory();
+
+    /** Sa vie, en demi-cœurs (20 : pleine). */
+    float health();
+
+    void setHealth(float health);
+
+    /** Vie et faim pleines, saturation à zéro, plus d'effets ni de feu. */
+    void heal();
+
+    /** Sa barre de faim (0 à 20) et sa saturation. */
+    void setFood(int food, float saturation);
+
+    void addEffect(Effect effect);
+
+    /** Retire cet effet ({@code minecraft:slowness}). */
+    void removeEffect(String type);
+
+    void clearEffects();
+
+    /** Peut voler, et vole. */
+    void setFlying(boolean flying);
+
+    /** Invisible pour tous les autres joueurs (pendant sa réapparition…). */
+    void setHidden(boolean hidden);
+
+    /** Ne peut plus avancer ni sauter (il peut tomber et regarder autour de lui). */
+    void setFrozen(boolean frozen);
+
+    /**
+     * Spectateur d'une partie : il vole, ne prend aucun dégât et ne touche à rien (blocs, objets,
+     * joueurs) ; seuls les autres spectateurs le voient. Il garde ses objets de {@link Hotbar} (contrairement au mode
+     * spectateur de Minecraft, où l'on ne peut rien utiliser).
+     */
+    void setSpectating(boolean spectating);
+
+    boolean spectating();
+
+    /** La couleur de son nom au-dessus de sa tête et dans la liste des joueurs (son équipe). */
+    void setNameColor(@Nullable NamedTextColor color);
+
+    /** Ouvre un coffre partagé (ferme son menu). */
+    void openStorage(Storage storage);
 }

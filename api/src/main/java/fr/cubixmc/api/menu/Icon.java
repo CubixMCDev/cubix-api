@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
  * @param head la tête à afficher, si l'objet est {@code minecraft:player_head}
  * @param model l'icône dessinée par le pack CubixMC ({@code cubix:menu/rush}), montrée à la place
  *     de l'objet chez les joueurs qui ont le pack ; les autres voient {@code material}
+ * @param color la couleur d'une potion ou d'une armure de cuir ({@code 0xRRGGBB})
  */
 public record Icon(
         String material,
@@ -32,7 +33,8 @@ public record Icon(
         int amount,
         boolean glow,
         @Nullable Head head,
-        @Nullable String model) {
+        @Nullable String model,
+        @Nullable Integer color) {
 
     public static final String PLAYER_HEAD = "minecraft:player_head";
 
@@ -45,7 +47,19 @@ public record Icon(
 
     /** Sans icône dessinée. */
     public Icon(String material, Component name, List<Component> lore, int amount, boolean glow, @Nullable Head head) {
-        this(material, name, lore, amount, glow, head, null);
+        this(material, name, lore, amount, glow, head, null, null);
+    }
+
+    /** Sans couleur. */
+    public Icon(
+            String material,
+            Component name,
+            List<Component> lore,
+            int amount,
+            boolean glow,
+            @Nullable Head head,
+            @Nullable String model) {
+        this(material, name, lore, amount, glow, head, model, null);
     }
 
     public Icon {
@@ -81,25 +95,25 @@ public record Icon(
     }
 
     public Icon withLore(List<Component> lines) {
-        return new Icon(material, name, lines, amount, glow, head, model);
+        return new Icon(material, name, lines, amount, glow, head, model, color);
     }
 
     public Icon withName(Component newName) {
-        return new Icon(material, newName, lore, amount, glow, head, model);
+        return new Icon(material, newName, lore, amount, glow, head, model, color);
     }
 
     public Icon withAmount(int newAmount) {
-        return new Icon(material, name, lore, newAmount, glow, head, model);
+        return new Icon(material, name, lore, newAmount, glow, head, model, color);
     }
 
     /** Fait briller l'objet, comme s'il était enchanté. */
     public Icon glowing() {
-        return new Icon(material, name, lore, amount, true, head, model);
+        return new Icon(material, name, lore, amount, true, head, model, color);
     }
 
     /** Un autre objet (pour qui n'a pas le pack), en gardant l'icône dessinée. */
     public Icon withMaterial(String newMaterial) {
-        return new Icon(newMaterial, name, lore, amount, glow, head, model);
+        return new Icon(newMaterial, name, lore, amount, glow, head, model, color);
     }
 
     /**
@@ -107,6 +121,11 @@ public record Icon(
      * voient à la place de l'objet. Les icônes disponibles sont listées dans le README du pack.
      */
     public Icon withModel(String newModel) {
-        return new Icon(material, name, lore, amount, glow, head, newModel);
+        return new Icon(material, name, lore, amount, glow, head, newModel, color);
+    }
+
+    /** Colore une potion ou une armure de cuir. */
+    public Icon withColor(int rgb) {
+        return new Icon(material, name, lore, amount, glow, head, model, rgb);
     }
 }

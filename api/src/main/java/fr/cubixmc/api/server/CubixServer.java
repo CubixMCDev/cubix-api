@@ -4,6 +4,7 @@ import fr.cubixmc.api.boost.Boosts;
 import fr.cubixmc.api.cosmetic.Cosmetics;
 import fr.cubixmc.api.daily.DailyRewards;
 import fr.cubixmc.api.economy.Currency;
+import fr.cubixmc.api.game.Game;
 import fr.cubixmc.api.player.CubixPlayer;
 import fr.cubixmc.api.progress.Progress;
 import fr.cubixmc.api.rank.Rank;
@@ -70,4 +71,7 @@ public interface CubixServer {
 
     /** Les files d'attente des jeux. */
     Queues queues();
+
+    /** La partie de ce serveur (un jeu y active combat, blocs…). */
+    Game game();
 }

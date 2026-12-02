@@ -1,6 +1,7 @@
 package fr.cubixmc.api.module;
 
 import fr.cubixmc.api.board.Boards;
+import fr.cubixmc.api.command.Commands;
 import fr.cubixmc.api.event.EventBus;
 import fr.cubixmc.api.hologram.Holograms;
 import fr.cubixmc.api.hud.Hud;
@@ -44,4 +45,7 @@ public interface ModuleContext {
 
     /** Le haut de l'écran des joueurs (boussole, ligne d'information). */
     Hud hud();
+
+    /** Les commandes du module, retirées à son arrêt. */
+    Commands commands();
 }
