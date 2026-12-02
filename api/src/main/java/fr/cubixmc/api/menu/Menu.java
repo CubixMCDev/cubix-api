@@ -59,6 +59,7 @@ public final class Menu {
     private final @Nullable Consumer<CubixPlayer> onClose;
     private final int backSlot;
     private final @Nullable String art;
+    private final boolean grid;
     private final @Nullable Paging paging;
 
     private Menu(
@@ -68,7 +69,9 @@ public final class Menu {
             @Nullable Consumer<CubixPlayer> onClose,
             int backSlot,
             @Nullable String art,
-            @Nullable Paging paging) {
+            @Nullable Paging paging,
+            boolean grid) {
+        this.grid = grid;
         this.paging = paging;
         this.title = title;
         this.rows = rows;
@@ -117,6 +120,11 @@ public final class Menu {
         return backSlot;
     }
 
+    /** La place des boutons compte (voir {@link Builder#grid}). */
+    public boolean grid() {
+        return grid;
+    }
+
     /** Le fond dessiné par le pack, s'il en a un à lui (voir {@link Builder#art}). */
     public Optional<String> art() {
         return Optional.ofNullable(art);
@@ -157,6 +165,7 @@ public final class Menu {
         private @Nullable Consumer<CubixPlayer> onClose;
         private int backSlot;
         private @Nullable String art;
+        private boolean grid;
         private @Nullable Paging paging;
 
         private Builder(Component title, int rows) {
@@ -275,8 +284,17 @@ public final class Menu {
             return this;
         }
 
+        /**
+         * La place des boutons compte : un plateau de jeu (morpion, puissance 4…), une grille.
+         * Sur Bedrock, ce menu reste un coffre au lieu de devenir une liste de boutons.
+         */
+        public Builder grid() {
+            this.grid = true;
+            return this;
+        }
+
         public Menu build() {
-            return new Menu(title, rows, buttons, onClose, backSlot, art, paging);
+            return new Menu(title, rows, buttons, onClose, backSlot, art, paging, grid);
         }
     }
 }
