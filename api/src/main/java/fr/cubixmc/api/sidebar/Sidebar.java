@@ -22,6 +22,14 @@ public interface Sidebar {
      */
     void show(Component title, List<Component> lines);
 
+    /**
+     * Affiche la barre en blocs (un profil, des monnaies, une adresse…) : encadrés pour qui a le pack
+     * CubixMC, séparés par une ligne vide sinon. Un bloc vide est sauté. Avec le pack, chaque bloc
+     * coûte une ligne de plus (son cadre), plus une pour fermer le dernier : {@link #MAX_LINES} au
+     * total. Une ligne d'un bloc tient dans 130 px (une vingtaine de caractères).
+     */
+    void showBlocks(Component title, List<List<Component>> blocks);
+
     /** Retire la barre. */
     void hide();
 
