@@ -38,4 +38,13 @@ public interface Holograms {
      * @param scale l'agrandissement (2 ou 3 pour un titre)
      */
     Hologram title(Position position, float scale, Function<CubixPlayer, List<Component>> content);
+
+    /**
+     * Un objet qui flotte et tourne lentement sur lui-même, vu de tous (un bloc d'émeraude
+     * au-dessus d'un générateur). {@link Hologram#refresh} n'y change rien.
+     *
+     * @param item l'objet ({@code minecraft:emerald_block})
+     * @param scale sa taille (1 : un bloc)
+     */
+    Hologram spinningItem(Position position, String item, float scale);
 }
