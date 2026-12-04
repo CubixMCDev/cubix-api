@@ -4,8 +4,11 @@ import fr.cubixmc.api.item.DroppedItem;
 import fr.cubixmc.api.item.Item;
 import fr.cubixmc.api.item.Storage;
 import fr.cubixmc.api.player.CubixPlayer;
+import fr.cubixmc.api.world.Creature;
 import fr.cubixmc.api.world.Position;
+import java.time.Duration;
 import java.util.List;
+import java.util.Optional;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
@@ -52,10 +55,66 @@ public interface Game {
     /** La bordure du monde : au-delà, on prend des dégâts. */
     void setBorder(double centerX, double centerZ, double size);
 
+    /** La bordure passe à cette taille petit à petit, en {@code duration}. */
+    void setBorder(double centerX, double centerZ, double size, Duration duration);
+
+    /**
+     * La survie de Minecraft : chaque bloc donne son butin (outil requis, silex, pommes, minerais,
+     * expérience) et use l'outil, l'établi et la grille 2 × 2 fabriquent (recettes choisies du
+     * moteur), fourneaux, coffres posés, seaux, eau et lave qui coulent, feu, lave et feu qui
+     * brûlent, table d'enchantement et fioles d'expérience. À activer avec {@link
+     * #setBuilding(boolean)}.
+     */
+    void setSurvival(boolean enabled);
+
+    /** La pluie (pour tout le monde). */
+    void setRain(boolean rain);
+
+    /** La hauteur du plus haut bloc plein à cette colonne (feuillage et eau non compris). */
+    int surfaceY(int x, int z);
+
+    /** Rien au-dessus de cette position jusqu'au ciel (sous la pluie, on est mouillé). */
+    boolean underOpenSky(Position position);
+
+    /** Casse un bloc comme un joueur en survie : son butin tombe. */
+    void breakBlock(Position position);
+
+    /** Le bloc plein que ce joueur regarde, à {@code distance} blocs au plus. */
+    Optional<Position> targetBlock(CubixPlayer player, double distance);
+
+    /**
+     * Le contenu du coffre posé à cet endroit (le bloc doit être un coffre) : le remplir, le vider.
+     * Les deux moitiés d'un double coffre partagent le même contenu.
+     */
+    Storage chest(Position position);
+
+    /** Pose la tête de ce joueur (avec son visage) à cet endroit. */
+    void setPlayerHead(Position position, CubixPlayer owner);
+
+    /**
+     * Un éclair qui touche : les joueurs à moins de 3 blocs prennent {@code damage} et brûlent.
+     *
+     * @param source le joueur à qui reviennent les dégâts
+     */
+    void strikeLightning(Position position, @Nullable CubixPlayer source, float damage);
+
+    /**
+     * Fait apparaître un animal ({@code minecraft:pig}, {@code cow}, {@code sheep}, {@code
+     * chicken}) ou un monstre ({@code minecraft:zombie}). Les animaux donnent leur viande (cuite
+     * s'ils brûlaient), les monstres poursuivent les joueurs en survie.
+     */
+    Creature spawnCreature(String type, Position position);
+
+    /** Retire tous les animaux et monstres. */
+    void clearCreatures();
+
     /** Le bloc à cet endroit ({@code minecraft:red_bed}). */
     String block(Position position);
 
-    /** Pose un bloc ({@code minecraft:air} pour le retirer). Un lit retiré l'est en entier. */
+    /**
+     * Pose un bloc ({@code minecraft:air} pour le retirer). Un lit retiré l'est en entier. Un état
+     * avec ses propriétés est accepté ({@code minecraft:chest[facing=north,type=left]}).
+     */
     void setBlock(Position position, String block);
 
     /**

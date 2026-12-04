@@ -8,6 +8,7 @@ import fr.cubixmc.api.menu.MenuView;
 import fr.cubixmc.api.rank.Rank;
 import fr.cubixmc.api.sidebar.Sidebar;
 import fr.cubixmc.api.world.Position;
+import java.time.Duration;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
@@ -190,6 +191,22 @@ public interface CubixPlayer extends Audience {
 
     /** Peut voler, et vole. */
     void setFlying(boolean flying);
+
+    /**
+     * Le blesse comme un coup (armure comprise).
+     *
+     * @param attacker celui à qui revient le coup, ou {@code null}
+     */
+    void damage(float amount, @Nullable CubixPlayer attacker);
+
+    /** L'enflamme pour cette durée ({@link Duration#ZERO} : l'éteint). */
+    void setOnFire(Duration duration);
+
+    /** Toutes ses boussoles pointent vers cet endroit. */
+    void setCompassTarget(Position target);
+
+    /** Accroupi. */
+    boolean sneaking();
 
     /** Invisible pour tous les autres joueurs (pendant sa réapparition…). */
     void setHidden(boolean hidden);
