@@ -44,4 +44,10 @@ public interface WorldRules {
 
     /** Fige l'heure du monde ({@code 6000} : midi). Le temps ne passe plus, la météo reste claire. */
     void setFixedTime(long ticks);
+
+    /**
+     * Le temps passe comme en vanilla (un jour de 20 minutes), à partir de {@code ticks}
+     * ({@code 0} : le lever du soleil, {@code 13000} : la tombée de la nuit).
+     */
+    void startDayCycle(long ticks);
 }
