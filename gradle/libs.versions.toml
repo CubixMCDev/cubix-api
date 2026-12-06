@@ -3,7 +3,7 @@
 
 [versions]
 java = "25"
-minestom = "2026.10.07-26.2"
+minestom = "2026.12.05a-26.2"
 velocity = "4.3.1"
 adventure = "5.2.0"
 gson = "2.14.0"
