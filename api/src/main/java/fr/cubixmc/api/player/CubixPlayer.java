@@ -223,6 +223,27 @@ public interface CubixPlayer extends Audience {
 
     boolean spectating();
 
+    /**
+     * En mode modération ({@code /mod}) : hors de la partie (le module ne le compte pas parmi ses
+     * joueurs), invincible et ignoré des créatures.
+     */
+    default boolean moderating() {
+        return false;
+    }
+
+    /** Membre du staff invisible pour les joueurs (seul le staff le voit). */
+    default boolean vanished() {
+        return false;
+    }
+
+    /**
+     * Administrateur en démo ({@code /demo}) : il essaie tout, son compte est mis de côté. Les
+     * cosmétiques lui sont tous prêtés ; un module peut aussi lui ouvrir ce qu'il réserve d'habitude.
+     */
+    default boolean demo() {
+        return false;
+    }
+
     /** La couleur de son nom au-dessus de sa tête et dans la liste des joueurs (son équipe). */
     void setNameColor(@Nullable NamedTextColor color);
 
