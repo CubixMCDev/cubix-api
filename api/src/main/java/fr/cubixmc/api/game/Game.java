@@ -44,6 +44,12 @@ public interface Game {
      */
     void setFastRegeneration(boolean enabled);
 
+    /**
+     * La faim de Minecraft (allumée au départ). Coupée, la barre ne descend plus. Hors partie
+     * ({@link GameState#WAITING}, {@link GameState#ENDING}), elle ne descend jamais.
+     */
+    void setHunger(boolean enabled);
+
     /** La TNT s'allume dès qu'on la pose. */
     void setInstantTnt(boolean enabled);
 
@@ -104,6 +110,22 @@ public interface Game {
      * s'ils brûlaient), les monstres poursuivent les joueurs en survie.
      */
     Creature spawnCreature(String type, Position position);
+
+    /**
+     * Les animaux de la carte, comme en vanilla mais en nombre suffisant : des groupes selon le
+     * biome (moutons, cochons, vaches, poules), quelques-uns dans les enclos des fermes et des
+     * villages, puis de nouveaux groupes loin des joueurs quand il en manque. Le nombre suit celui
+     * des joueurs en partie. Seulement sur un monde généré par le moteur ; ailleurs, rien.
+     */
+    void setWildlife(boolean enabled);
+
+    /**
+     * Les monstres du noir, comme en vanilla : zombies, squelettes (à l'arc), araignées et creepers
+     * apparaissent dans les grottes sans lumière près des joueurs en partie, par petits groupes, et
+     * disparaissent loin d'eux. Zombies et squelettes brûlent au soleil. Seulement sur un monde
+     * généré par le moteur ; ailleurs, rien.
+     */
+    void setMonsters(boolean enabled);
 
     /** Retire tous les animaux et monstres. */
     void clearCreatures();
