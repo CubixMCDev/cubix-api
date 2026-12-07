@@ -72,7 +72,7 @@ public final class HelloModule implements CubixModule {
 - `player.setRejoinable(true)` : retour dans la partie après une déconnexion (15 minutes).
 - `server.world()` : protection du monde, retour sous le vide, vol et sauts multiples des grades.
 - `Messages` et `MessageKey` : textes traduits dans `lang/*.properties`, avec anti-spam.
-- `EventBus` : `PlayerJoinEvent`, `PlayerQuitEvent`, `PlayerRankChangeEvent`.
+- `EventBus` : `PlayerJoinEvent`, `PlayerQuitEvent`, `PlayerRankChangeEvent`, `PlayerLanguageChangeEvent`.
 - `Scheduler` : tâches sur le thread de jeu ou en arrière-plan, annulées à l'arrêt du module.
 
 ## Règles

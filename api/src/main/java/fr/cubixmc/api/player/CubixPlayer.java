@@ -94,6 +94,9 @@ public interface CubixPlayer extends Audience {
      */
     void setLanguage(@Nullable Locale locale);
 
+    /** Ouvre le choix de la langue du réseau, celui de {@code /lang}. Sur le thread de jeu. */
+    void openLanguageMenu();
+
     /** Où il se trouve (ses pieds). */
     Position position();
 
