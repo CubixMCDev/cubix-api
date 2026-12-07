@@ -60,6 +60,12 @@ public interface Effects {
     Pet spawnPet(CubixPlayer owner, String entity, Component name);
 
     /**
+     * Un petit compagnon posé sur l'épaule droite de son maître, comme un perroquet : un support
+     * d'armure miniature habillé de {@code outfit}, qui suit chacun de ses mouvements.
+     */
+    Pet spawnShoulderPet(CubixPlayer owner, Outfit outfit);
+
+    /**
      * Montre un bloc à ce joueur seulement, puis remet le vrai ({@code minecraft:nether_portal} à
      * l'arrivée, par exemple). Rien ne change dans le monde.
      */

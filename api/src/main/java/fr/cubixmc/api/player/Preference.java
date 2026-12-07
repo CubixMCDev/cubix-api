@@ -53,6 +53,13 @@ public final class Preference<T> {
     public static final Preference<String> PET_NAME =
             new Preference<>("pet-name", "", List.of(""), raw -> Optional.of(raw.strip()));
 
+    /**
+     * La tenue de son familier d'épaule, écrite par le module qui le montre ({@code tete:diamond,…}).
+     * Pas dans le menu.
+     */
+    public static final Preference<String> SHOULDER_OUTFIT =
+            new Preference<>("shoulder-outfit", "", List.of(""), raw -> Optional.of(raw.strip()));
+
     /** Toutes, dans l'ordre du menu. */
     public static final List<Preference<?>> ALL =
             List.of(FRIEND_REQUESTS, PARTY_INVITES, PRIVATE_MESSAGES, PARTY_FOLLOW, SHOW_PLAYERS, BLOOD);
