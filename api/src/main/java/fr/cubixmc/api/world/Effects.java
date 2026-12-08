@@ -53,7 +53,8 @@ public interface Effects {
     void lightning(Position at);
 
     /**
-     * Un familier qui suit son maître sur ce serveur, avec son nom au-dessus.
+     * Un familier qui suit son maître sur ce serveur, avec son nom au-dessus. Toujours en petit :
+     * le bébé de son espèce quand elle en a un, sinon en modèle réduit.
      *
      * @param entity type d'entité ({@code minecraft:wolf}…)
      */
@@ -61,7 +62,8 @@ public interface Effects {
 
     /**
      * Un petit compagnon posé sur l'épaule droite de son maître, comme un perroquet : un support
-     * d'armure miniature habillé de {@code outfit}, qui suit chacun de ses mouvements.
+     * d'armure miniature habillé de {@code outfit}, qui suit chacun de ses mouvements. Sans casque
+     * dans {@code outfit}, il porte la tête de son maître.
      */
     Pet spawnShoulderPet(CubixPlayer owner, Outfit outfit);
 
