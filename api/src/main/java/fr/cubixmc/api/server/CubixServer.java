@@ -5,6 +5,7 @@ import fr.cubixmc.api.cosmetic.Cosmetics;
 import fr.cubixmc.api.daily.DailyRewards;
 import fr.cubixmc.api.economy.Currency;
 import fr.cubixmc.api.game.Game;
+import fr.cubixmc.api.pass.BattlePass;
 import fr.cubixmc.api.player.CubixPlayer;
 import fr.cubixmc.api.progress.Progress;
 import fr.cubixmc.api.rank.Rank;
@@ -54,6 +55,9 @@ public interface CubixServer {
 
     /** La récompense du jour. */
     DailyRewards dailyRewards();
+
+    /** Le pass de combat. */
+    BattlePass battlePass();
 
     /** Cosmétiques et coffres mystère. */
     Cosmetics cosmetics();
