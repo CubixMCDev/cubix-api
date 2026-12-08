@@ -16,7 +16,7 @@ import net.kyori.adventure.text.Component;
  * comptent cette action avancent, les succès atteints se débloquent et se paient, et le joueur
  * est prévenu dans sa langue. Les actions connues : {@code play}, {@code win}, {@code kill},
  * {@code death}, {@code bow_kill}, {@code bed}, {@code golden_apple}, {@code top3},
- * {@code chest}.
+ * {@code chest}, {@code wave}.
  */
 public interface Progress {
 
@@ -45,7 +45,7 @@ public interface Progress {
         CLAIMED,
         NOT_DONE,
         ALREADY_CLAIMED,
-        /** Ce n'est pas une quête du jour. */
+        /** Ce n'est pas une quête du jour (ou de la semaine). */
         NOT_TODAY
     }
 
@@ -64,6 +64,18 @@ public interface Progress {
 
     /** Les quêtes du jour (les mêmes pour tout le réseau), et l'avancement du joueur. */
     CompletableFuture<List<QuestState>> quests(CubixPlayer player);
+
+    /** Les quêtes de la semaine (les mêmes pour tout le réseau, du lundi au dimanche). */
+    CompletableFuture<List<QuestState>> weeklyQuests(CubixPlayer player);
+
+    /** Réclame la récompense d'une quête de la semaine terminée. */
+    CompletableFuture<Claim> claimWeekly(CubixPlayer player, String questId);
+
+    /**
+     * Garde le meilleur score du joueur sur un compteur ({@code invasion}, {@code best_wave}) : la
+     * valeur ne remplace l'ancienne que si elle est plus haute. En arrière-plan.
+     */
+    void recordBest(CubixPlayer player, String game, String action, int value);
 
     /** Réclame la récompense d'une quête terminée. */
     CompletableFuture<Claim> claim(CubixPlayer player, String questId);

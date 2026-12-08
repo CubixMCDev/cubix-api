@@ -36,6 +36,15 @@ public interface Wallet {
      */
     CompletableFuture<Boolean> add(Currency currency, int amount);
 
+    /**
+     * Comme {@link #add(Currency, int)}, en disant d'où vient le gain (ou où part la dépense) : le
+     * réseau mesure son économie par source ({@code evenement}, {@code familier}, {@code coffre}…).
+     * Sans source, c'est le nom du jeu.
+     */
+    default CompletableFuture<Boolean> add(Currency currency, int amount, String source) {
+        return add(currency, amount);
+    }
+
     /** Retire, seulement si le solde suffit. */
     default CompletableFuture<Boolean> take(Currency currency, int amount) {
         if (amount < 0) {

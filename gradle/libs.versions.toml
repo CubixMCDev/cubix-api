@@ -29,6 +29,8 @@ viabackwards = "5.12.2"
 # Passerelle Bedrock du proxy (download.geysermc.org) : « version-build », mis à jour à la main.
 geyser = "2.12.1-1317"
 floodgate = "2.2.5-141"
+# Client Minecraft des robots du test de charge (repo.opencollab.dev) : la version de Minestom.
+mcprotocollib = "26.3-4"
 
 [libraries]
 minestom = { module = "net.minestom:minestom", version.ref = "minestom" }
@@ -38,6 +40,7 @@ adventure-api = { module = "net.kyori:adventure-api", version.ref = "adventure" 
 adventure-minimessage = { module = "net.kyori:adventure-text-minimessage", version.ref = "adventure" }
 adventure-plain = { module = "net.kyori:adventure-text-serializer-plain", version.ref = "adventure" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+mcprotocollib = { module = "org.geysermc.mcprotocollib:protocol", version.ref = "mcprotocollib" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 log4j-core = { module = "org.apache.logging.log4j:log4j-core", version.ref = "log4j" }

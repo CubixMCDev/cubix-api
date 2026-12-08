@@ -67,6 +67,13 @@ public final class Preference<T> {
     public static final Preference<String> PET_CARE =
             new Preference<>("pet-care", "", List.of(""), raw -> Optional.of(raw.strip()));
 
+    /**
+     * L'accueil des nouveaux joueurs au hub : les étapes faites ({@code daily,play}), ou {@code fini}.
+     * Pas dans le menu.
+     */
+    public static final Preference<String> WELCOME =
+            new Preference<>("welcome", "", List.of(""), raw -> Optional.of(raw.strip()));
+
     /** Toutes, dans l'ordre du menu. */
     public static final List<Preference<?>> ALL =
             List.of(FRIEND_REQUESTS, PARTY_INVITES, PRIVATE_MESSAGES, PARTY_FOLLOW, SHOW_PLAYERS, BLOOD);

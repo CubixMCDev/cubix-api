@@ -1,6 +1,7 @@
 package fr.cubixmc.api.cosmetic;
 
 import fr.cubixmc.api.player.CubixPlayer;
+import fr.cubixmc.api.world.Position;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -15,12 +16,27 @@ import org.jspecify.annotations.Nullable;
  */
 public interface Cosmetics {
 
-    /** Les trois sortes, chacune avec un seul actif à la fois. */
+    /** Les sortes, chacune avec un seul actif à la fois. */
     enum Kind {
         PARTICLE,
         GADGET,
-        PET
+        PET,
+        /** Un titre devant le pseudo, dans le chat. */
+        TITLE,
+        /** Ce qui jaillit quand il élimine quelqu'un, dans tous les jeux. */
+        KILL_EFFECT,
+        /** Sa fête quand il gagne une partie. */
+        WIN_EFFECT
     }
+
+    /**
+     * Joue son effet d'élimination ({@link Kind#KILL_EFFECT}) là où la victime est tombée ; rien
+     * s'il n'en porte pas. Thread de jeu.
+     */
+    void playKill(CubixPlayer killer, Position at);
+
+    /** Joue son effet de victoire ({@link Kind#WIN_EFFECT}) autour de lui ; rien s'il n'en porte pas. */
+    void playWin(CubixPlayer winner);
 
     /** Les trois coffres mystère. */
     enum Box {
