@@ -78,4 +78,7 @@ public interface CubixServer {
 
     /** La partie de ce serveur (un jeu y active combat, blocs…). */
     Game game();
+
+    /** Les réglages du réseau, changés à chaud (primes d'un jeu…). */
+    Tuning tuning();
 }
