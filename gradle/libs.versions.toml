@@ -5,6 +5,8 @@
 java = "25"
 minestom = "2026.12.08a-26.4"
 velocity = "4.3.2-SNAPSHOT"
+# Serveur Build seulement (plugin Paper), en 26.3 : WorldEdit ne suit pas encore 26.4 ; ViaVersion fera le pont.
+paper = "26.3.build.273-stable"
 adventure = "5.2.0"
 gson = "2.14.0"
 slf4j = "2.0.20"
@@ -37,6 +39,7 @@ mcprotocollib = "26.4-SNAPSHOT"
 minestom = { module = "net.minestom:minestom", version.ref = "minestom" }
 minestom-testing = { module = "net.minestom:testing", version.ref = "minestom" }
 velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
 adventure-api = { module = "net.kyori:adventure-api", version.ref = "adventure" }
 adventure-minimessage = { module = "net.kyori:adventure-text-minimessage", version.ref = "adventure" }
 adventure-plain = { module = "net.kyori:adventure-text-serializer-plain", version.ref = "adventure" }
