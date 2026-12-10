@@ -7,6 +7,8 @@ minestom = "2026.12.08a-26.4"
 velocity = "4.3.2-SNAPSHOT"
 # Serveur Build seulement (plugin Paper), en 26.3 : WorldEdit ne suit pas encore 26.4 ; ViaVersion fera le pont.
 paper = "26.3.build.273-stable"
+# Serveur Build : WorldEdit (Modrinth, version pour Paper).
+worldedit = "7.4.6"
 adventure = "5.2.0"
 gson = "2.14.0"
 slf4j = "2.0.20"
