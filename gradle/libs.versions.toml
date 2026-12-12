@@ -35,11 +35,11 @@ flyway = "13.12.2"
 palantir-java-format = "2.103.0"
 testcontainers = "2.0.5"
 # renovate: datasource=github-releases depName=ViaVersion/ViaVersion
-viaversion = "5.12.3"
+viaversion = "5.13.0"
 # renovate: datasource=github-releases depName=ViaVersion/ViaBackwards
-viabackwards = "5.12.3"
+viabackwards = "5.13.0"
 # Passerelle Bedrock du proxy (download.geysermc.org) : « version-build », mis à jour à la main.
-geyser = "2.12.1-1317"
+geyser = "2.12.2-1333"
 floodgate = "2.2.5-141"
 # Client Minecraft des robots du test de charge (repo.opencollab.dev) : la version de Minestom.
 # Préversion tant que MCProtocolLib 26.4 n'est pas publiée (dépôt maven-snapshots).
