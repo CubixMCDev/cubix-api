@@ -40,6 +40,26 @@ public interface Holograms {
     Hologram title(Position position, float scale, Function<CubixPlayer, List<Component>> content);
 
     /**
+     * Une couche d'un panneau : un texte d'une ligne, centré.
+     *
+     * @param up hauteur du bas de la ligne au-dessus du point du panneau, en blocs
+     * @param forward avance vers le joueur, en blocs : une couche plus avancée passe devant
+     * @param scale l'agrandissement (1 : un pixel de texte fait 0,025 bloc)
+     * @param shadow l'ombre des lettres ; à éviter pour un dessin du pack
+     */
+    record Layer(Component text, double up, double forward, float scale, boolean shadow) {}
+
+    /**
+     * Un panneau composé : un fond dessiné (un caractère du pack) et des textes de plusieurs
+     * tailles posés dessus, tournés ensemble vers le joueur. Java seulement : Bedrock ne voit rien,
+     * lui donner un hologramme ordinaire à côté.
+     *
+     * @param position le bas du panneau, au milieu
+     * @param content les couches pour ce joueur ; une liste vide ne montre rien
+     */
+    Hologram panel(Position position, Function<CubixPlayer, List<Layer>> content);
+
+    /**
      * Un objet qui flotte et tourne lentement sur lui-même, vu de tous (un bloc d'émeraude
      * au-dessus d'un générateur). {@link Hologram#refresh} n'y change rien.
      *
