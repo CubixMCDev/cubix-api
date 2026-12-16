@@ -49,6 +49,14 @@ public interface Effects {
      */
     void spawnTemporary(String entity, Position at, Position velocity, Duration life);
 
+    /**
+     * Lance un flotteur de pêche depuis la canne que le joueur tient, dans la direction où il
+     * regarde. Il faut qu'il tienne une canne à pêche, sinon la ligne ne se voit pas.
+     *
+     * @param power vitesse de départ, en blocs par tick (0,5 : un lancer doux ; 1,2 : un grand lancer)
+     */
+    Bobber castBobber(CubixPlayer owner, double power);
+
     /** Un éclair, sans dégâts ni feu. */
     void lightning(Position at);
 
