@@ -25,6 +25,8 @@ import org.jspecify.annotations.Nullable;
  * @param model l'icône dessinée par le pack CubixMC ({@code cubix:menu/rush}), montrée à la place
  *     de l'objet chez les joueurs qui ont le pack ; les autres voient {@code material}
  * @param color la couleur d'une potion ou d'une armure de cuir ({@code 0xRRGGBB})
+ * @param illustration la grande image de ce bouton chez les joueurs Bedrock (voir
+ *     {@link #withIllustration})
  */
 public record Icon(
         String material,
@@ -34,7 +36,8 @@ public record Icon(
         boolean glow,
         @Nullable Head head,
         @Nullable String model,
-        @Nullable Integer color) {
+        @Nullable Integer color,
+        @Nullable String illustration) {
 
     public static final String PLAYER_HEAD = "minecraft:player_head";
 
@@ -47,7 +50,7 @@ public record Icon(
 
     /** Sans icône dessinée. */
     public Icon(String material, Component name, List<Component> lore, int amount, boolean glow, @Nullable Head head) {
-        this(material, name, lore, amount, glow, head, null, null);
+        this(material, name, lore, amount, glow, head, null, null, null);
     }
 
     /** Sans couleur. */
@@ -59,7 +62,7 @@ public record Icon(
             boolean glow,
             @Nullable Head head,
             @Nullable String model) {
-        this(material, name, lore, amount, glow, head, model, null);
+        this(material, name, lore, amount, glow, head, model, null, null);
     }
 
     public Icon {
@@ -95,25 +98,25 @@ public record Icon(
     }
 
     public Icon withLore(List<Component> lines) {
-        return new Icon(material, name, lines, amount, glow, head, model, color);
+        return new Icon(material, name, lines, amount, glow, head, model, color, illustration);
     }
 
     public Icon withName(Component newName) {
-        return new Icon(material, newName, lore, amount, glow, head, model, color);
+        return new Icon(material, newName, lore, amount, glow, head, model, color, illustration);
     }
 
     public Icon withAmount(int newAmount) {
-        return new Icon(material, name, lore, newAmount, glow, head, model, color);
+        return new Icon(material, name, lore, newAmount, glow, head, model, color, illustration);
     }
 
     /** Fait briller l'objet, comme s'il était enchanté. */
     public Icon glowing() {
-        return new Icon(material, name, lore, amount, true, head, model, color);
+        return new Icon(material, name, lore, amount, true, head, model, color, illustration);
     }
 
     /** Un autre objet (pour qui n'a pas le pack), en gardant l'icône dessinée. */
     public Icon withMaterial(String newMaterial) {
-        return new Icon(newMaterial, name, lore, amount, glow, head, model, color);
+        return new Icon(newMaterial, name, lore, amount, glow, head, model, color, illustration);
     }
 
     /**
@@ -121,11 +124,20 @@ public record Icon(
      * voient à la place de l'objet. Les icônes disponibles sont listées dans le README du pack.
      */
     public Icon withModel(String newModel) {
-        return new Icon(material, name, lore, amount, glow, head, newModel, color);
+        return new Icon(material, name, lore, amount, glow, head, newModel, color, illustration);
     }
 
     /** Colore une potion ou une armure de cuir. */
     public Icon withColor(int rgb) {
-        return new Icon(material, name, lore, amount, glow, head, model, rgb);
+        return new Icon(material, name, lore, amount, glow, head, model, rgb, illustration);
+    }
+
+    /**
+     * Fait de ce bouton une carte illustrée chez les joueurs Bedrock : une grande image avec son nom
+     * en dessous. Le nom est celui d'une illustration du pack ({@code rush}, {@code familiers}…). Les
+     * joueurs Java gardent l'icône.
+     */
+    public Icon withIllustration(String newIllustration) {
+        return new Icon(material, name, lore, amount, glow, head, model, color, newIllustration);
     }
 }

@@ -68,6 +68,7 @@ public final class Menu {
     private final @Nullable Consumer<CubixPlayer> onClose;
     private final int backSlot;
     private final @Nullable String art;
+    private final @Nullable String illustration;
     private final boolean grid;
     private final @Nullable Paging paging;
     private final List<Tab> tabs;
@@ -79,6 +80,7 @@ public final class Menu {
             @Nullable Consumer<CubixPlayer> onClose,
             int backSlot,
             @Nullable String art,
+            @Nullable String illustration,
             @Nullable Paging paging,
             boolean grid,
             List<Tab> tabs) {
@@ -91,6 +93,7 @@ public final class Menu {
         this.onClose = onClose;
         this.backSlot = backSlot;
         this.art = art;
+        this.illustration = illustration;
     }
 
     /**
@@ -142,6 +145,11 @@ public final class Menu {
         return Optional.ofNullable(art);
     }
 
+    /** L'illustration chez les joueurs Bedrock, si elle est choisie (voir {@link Builder#illustration}). */
+    public Optional<String> illustration() {
+        return Optional.ofNullable(illustration);
+    }
+
     /** Les pages, si ce menu en a (voir {@link Builder#paged}). */
     public Optional<Paging> paging() {
         return Optional.ofNullable(paging);
@@ -182,6 +190,7 @@ public final class Menu {
         private @Nullable Consumer<CubixPlayer> onClose;
         private int backSlot;
         private @Nullable String art;
+        private @Nullable String illustration;
         private boolean grid;
         private @Nullable Paging paging;
         private List<Tab> tabs = List.of();
@@ -272,6 +281,15 @@ public final class Menu {
         }
 
         /**
+         * L'illustration à gauche de ce menu chez les joueurs Bedrock ({@code familiers},
+         * {@code peche}…). Sans elle, celle qui va avec {@link #art}.
+         */
+        public Builder illustration(String name) {
+            this.illustration = name;
+            return this;
+        }
+
+        /**
          * Met la page {@code page} (comptée de 0) de cette liste dans les cases {@code slots}, dans
          * l'ordre. Les flèches vont en bas, de part et d'autre du milieu ; {@code open} décrit le
          * menu d'une autre page (le plus simple : la même méthode, avec l'autre numéro).
@@ -321,7 +339,7 @@ public final class Menu {
         }
 
         public Menu build() {
-            return new Menu(title, rows, buttons, onClose, backSlot, art, paging, grid, tabs);
+            return new Menu(title, rows, buttons, onClose, backSlot, art, illustration, paging, grid, tabs);
         }
     }
 }
