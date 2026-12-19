@@ -4,7 +4,7 @@
 [versions]
 java = "25"
 minestom = "2026.12.17a-26.4.1"
-velocity = "4.3.2-SNAPSHOT"
+velocity = "4.4.1"
 adventure = "5.2.0"
 gson = "2.14.0"
 # Serveur Build : le code repris de Hollow Cube et FAWE.
