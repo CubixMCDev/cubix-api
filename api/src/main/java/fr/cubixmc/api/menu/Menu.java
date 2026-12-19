@@ -53,6 +53,15 @@ public final class Menu {
      */
     public record Paging(int page, int pages, IntFunction<Menu> open, int previousSlot, int nextSlot) {}
 
+    /**
+     * Un onglet : il mène à un autre menu du même niveau.
+     *
+     * @param icon son nom et son icône
+     * @param selected l'onglet du menu affiché
+     * @param open ouvre le menu de l'onglet (le chemin du Retour est oublié avant)
+     */
+    public record Tab(Icon icon, boolean selected, Consumer<CubixPlayer> open) {}
+
     private final Component title;
     private final int rows;
     private final Map<Integer, Button> buttons;
@@ -61,6 +70,7 @@ public final class Menu {
     private final @Nullable String art;
     private final boolean grid;
     private final @Nullable Paging paging;
+    private final List<Tab> tabs;
 
     private Menu(
             Component title,
@@ -70,7 +80,9 @@ public final class Menu {
             int backSlot,
             @Nullable String art,
             @Nullable Paging paging,
-            boolean grid) {
+            boolean grid,
+            List<Tab> tabs) {
+        this.tabs = List.copyOf(tabs);
         this.grid = grid;
         this.paging = paging;
         this.title = title;
@@ -135,6 +147,11 @@ public final class Menu {
         return Optional.ofNullable(paging);
     }
 
+    /** Les onglets, vide si ce menu n'en a pas (voir {@link Builder#tabs}). */
+    public List<Tab> tabs() {
+        return tabs;
+    }
+
     /** Les cases à l'intérieur d'un cadre ({@link Builder#border}) : ce qu'il reste pour une liste. */
     public static List<Integer> inner(int rows) {
         List<Integer> slots = new ArrayList<>();
@@ -167,6 +184,7 @@ public final class Menu {
         private @Nullable String art;
         private boolean grid;
         private @Nullable Paging paging;
+        private List<Tab> tabs = List.of();
 
         private Builder(Component title, int rows) {
             this.title = title;
@@ -293,8 +311,17 @@ public final class Menu {
             return this;
         }
 
+        /**
+         * Des onglets en haut du menu, pour passer d'un menu principal à l'autre. Seuls les joueurs
+         * Bedrock les voient : un coffre Java n'a pas la place.
+         */
+        public Builder tabs(List<Tab> tabs) {
+            this.tabs = List.copyOf(tabs);
+            return this;
+        }
+
         public Menu build() {
-            return new Menu(title, rows, buttons, onClose, backSlot, art, paging, grid);
+            return new Menu(title, rows, buttons, onClose, backSlot, art, paging, grid, tabs);
         }
     }
 }
