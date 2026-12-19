@@ -3,7 +3,7 @@
 
 [versions]
 java = "25"
-minestom = "2026.12.14a-26.4"
+minestom = "2026.12.17a-26.4.1"
 velocity = "4.3.2-SNAPSHOT"
 adventure = "5.2.0"
 gson = "2.14.0"
@@ -35,15 +35,15 @@ flyway = "13.12.2"
 palantir-java-format = "2.103.0"
 testcontainers = "2.0.5"
 # renovate: datasource=github-releases depName=ViaVersion/ViaVersion
-viaversion = "5.13.0"
+viaversion = "5.13.2"
 # renovate: datasource=github-releases depName=ViaVersion/ViaBackwards
-viabackwards = "5.13.0"
+viabackwards = "5.13.2"
 # Passerelle Bedrock du proxy (download.geysermc.org) : « version-build », mis à jour à la main.
 geyser = "2.12.2-1333"
 floodgate = "2.2.5-141"
 # Client Minecraft des robots du test de charge (repo.opencollab.dev) : la version de Minestom.
-# Préversion tant que MCProtocolLib 26.4 n'est pas publiée (dépôt maven-snapshots).
-mcprotocollib = "26.4-SNAPSHOT"
+# Préversion tant que MCProtocolLib 26.4.1 n'est pas publiée (dépôt maven-snapshots).
+mcprotocollib = "26.4.1-SNAPSHOT"
 
 [libraries]
 minestom = { module = "net.minestom:minestom", version.ref = "minestom" }
