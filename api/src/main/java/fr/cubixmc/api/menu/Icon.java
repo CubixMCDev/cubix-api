@@ -27,6 +27,7 @@ import org.jspecify.annotations.Nullable;
  * @param color la couleur d'une potion ou d'une armure de cuir ({@code 0xRRGGBB})
  * @param illustration la grande image de ce bouton chez les joueurs Bedrock (voir
  *     {@link #withIllustration})
+ * @param look sa place et sa forme chez les joueurs Bedrock (voir {@link Look})
  */
 public record Icon(
         String material,
@@ -37,7 +38,8 @@ public record Icon(
         @Nullable Head head,
         @Nullable String model,
         @Nullable Integer color,
-        @Nullable String illustration) {
+        @Nullable String illustration,
+        @Nullable Look look) {
 
     public static final String PLAYER_HEAD = "minecraft:player_head";
 
@@ -50,7 +52,7 @@ public record Icon(
 
     /** Sans icône dessinée. */
     public Icon(String material, Component name, List<Component> lore, int amount, boolean glow, @Nullable Head head) {
-        this(material, name, lore, amount, glow, head, null, null, null);
+        this(material, name, lore, amount, glow, head, null, null, null, null);
     }
 
     /** Sans couleur. */
@@ -62,7 +64,7 @@ public record Icon(
             boolean glow,
             @Nullable Head head,
             @Nullable String model) {
-        this(material, name, lore, amount, glow, head, model, null, null);
+        this(material, name, lore, amount, glow, head, model, null, null, null);
     }
 
     public Icon {
@@ -98,25 +100,25 @@ public record Icon(
     }
 
     public Icon withLore(List<Component> lines) {
-        return new Icon(material, name, lines, amount, glow, head, model, color, illustration);
+        return new Icon(material, name, lines, amount, glow, head, model, color, illustration, look);
     }
 
     public Icon withName(Component newName) {
-        return new Icon(material, newName, lore, amount, glow, head, model, color, illustration);
+        return new Icon(material, newName, lore, amount, glow, head, model, color, illustration, look);
     }
 
     public Icon withAmount(int newAmount) {
-        return new Icon(material, name, lore, newAmount, glow, head, model, color, illustration);
+        return new Icon(material, name, lore, newAmount, glow, head, model, color, illustration, look);
     }
 
     /** Fait briller l'objet, comme s'il était enchanté. */
     public Icon glowing() {
-        return new Icon(material, name, lore, amount, true, head, model, color, illustration);
+        return new Icon(material, name, lore, amount, true, head, model, color, illustration, look);
     }
 
     /** Un autre objet (pour qui n'a pas le pack), en gardant l'icône dessinée. */
     public Icon withMaterial(String newMaterial) {
-        return new Icon(newMaterial, name, lore, amount, glow, head, model, color, illustration);
+        return new Icon(newMaterial, name, lore, amount, glow, head, model, color, illustration, look);
     }
 
     /**
@@ -124,12 +126,12 @@ public record Icon(
      * voient à la place de l'objet. Les icônes disponibles sont listées dans le README du pack.
      */
     public Icon withModel(String newModel) {
-        return new Icon(material, name, lore, amount, glow, head, newModel, color, illustration);
+        return new Icon(material, name, lore, amount, glow, head, newModel, color, illustration, look);
     }
 
     /** Colore une potion ou une armure de cuir. */
     public Icon withColor(int rgb) {
-        return new Icon(material, name, lore, amount, glow, head, model, rgb, illustration);
+        return new Icon(material, name, lore, amount, glow, head, model, rgb, illustration, look);
     }
 
     /**
@@ -138,6 +140,11 @@ public record Icon(
      * joueurs Java gardent l'icône.
      */
     public Icon withIllustration(String newIllustration) {
-        return new Icon(material, name, lore, amount, glow, head, model, color, newIllustration);
+        return new Icon(material, name, lore, amount, glow, head, model, color, newIllustration, look);
+    }
+
+    /** Sa place et sa forme chez les joueurs Bedrock ; sans effet sur Java. */
+    public Icon withLook(Look newLook) {
+        return new Icon(material, name, lore, amount, glow, head, model, color, illustration, newLook);
     }
 }
