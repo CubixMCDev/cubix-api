@@ -168,4 +168,13 @@ public interface Game {
      * serveur redémarre à neuf (carte comprise) pour la partie suivante. Sur n'importe quel fil.
      */
     void stopServer();
+
+    /**
+     * Copie les blocs entre ces deux coins compris, avec le contenu des coffres et des fourneaux.
+     * L'air n'y est pas retenu.
+     */
+    byte[] captureZone(Position from, Position to);
+
+    /** Repose une copie, son premier coin ici. Les cultures reprennent leur pousse. */
+    void restoreZone(Position from, byte[] zone);
 }

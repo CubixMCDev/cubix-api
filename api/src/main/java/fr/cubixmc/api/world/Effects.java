@@ -1,5 +1,6 @@
 package fr.cubixmc.api.world;
 
+import fr.cubixmc.api.item.Item;
 import fr.cubixmc.api.player.CubixPlayer;
 import java.time.Duration;
 import java.util.List;
@@ -90,6 +91,12 @@ public interface Effects {
      * secondes rendent bien. Rien ne change dans le monde.
      */
     void portalEffect(CubixPlayer viewer, Duration duration);
+
+    /** Un bloc ou un objet qui flotte là, visible de loin, que personne ne ramasse. Sur le thread de jeu. */
+    Prop spawnProp(Position at, Item item);
+
+    /** Un animal sans vie propre ({@code minecraft:dolphin}), agrandi {@code scale} fois. Sur le thread de jeu. */
+    Prop spawnProp(Position at, String entity, float scale);
 
     /** De la poussière colorée ({@code 0xAA00FF}), vue de tous. */
     void dust(Position at, int color, float size, int count, double spread);

@@ -103,6 +103,9 @@ public interface CubixPlayer extends Audience {
     /** Son regard à l'horizontale, en degrés (0 : vers le sud, comme Minecraft). */
     float yaw();
 
+    /** Son regard à la verticale, en degrés (-90 : vers le haut, 90 : vers le bas). */
+    float pitch();
+
     /** Touche-t-il le sol ? */
     boolean onGround();
 
@@ -182,7 +185,10 @@ public interface CubixPlayer extends Audience {
     /** Vie et faim pleines, saturation à zéro, plus d'effets ni de feu. */
     void heal();
 
-    /** Sa barre de faim (0 à 20) et sa saturation. */
+    /** Sa barre de faim (0 à 20). */
+    int food();
+
+    /** Change sa barre de faim (0 à 20) et sa saturation. */
     void setFood(int food, float saturation);
 
     void addEffect(Effect effect);

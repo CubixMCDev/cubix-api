@@ -9,6 +9,7 @@ import fr.cubixmc.api.pass.BattlePass;
 import fr.cubixmc.api.player.CubixPlayer;
 import fr.cubixmc.api.progress.Progress;
 import fr.cubixmc.api.rank.Rank;
+import fr.cubixmc.api.realm.Realms;
 import fr.cubixmc.api.social.Social;
 import fr.cubixmc.api.world.Effects;
 import fr.cubixmc.api.world.WorldRules;
@@ -81,4 +82,7 @@ public interface CubixServer {
 
     /** Les réglages du réseau, changés à chaud (primes d'un jeu…). */
     Tuning tuning();
+
+    /** Les domaines des joueurs (radeau, île…), ouverts un par serveur. */
+    Realms realms();
 }

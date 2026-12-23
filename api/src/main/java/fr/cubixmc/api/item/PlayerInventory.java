@@ -42,6 +42,15 @@ public interface PlayerInventory {
     /** Tout ce qu'il porte, armure et seconde main comprises. */
     List<Item> contents();
 
+    /**
+     * Tout ce qu'il porte, à l'identique (usure, enchantements, cases), pour {@link #load}. Les objets
+     * verrouillés de la barre rapide n'en font pas partie.
+     */
+    byte[] save();
+
+    /** Remplace tout ce qu'il porte par ce qu'a donné {@link #save}. */
+    void load(byte[] saved);
+
     /** Vide tout, armure, seconde main et objets verrouillés compris. */
     void clear();
 }
