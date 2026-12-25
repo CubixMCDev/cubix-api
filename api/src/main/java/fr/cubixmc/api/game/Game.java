@@ -9,6 +9,7 @@ import fr.cubixmc.api.world.Position;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
@@ -46,10 +47,16 @@ public interface Game {
 
     /**
      * La faim de Minecraft (allumée au départ). Coupée, la barre ne descend plus et un
-     * ventre vide ne blesse plus. Hors partie
-     * ({@link GameState#WAITING}, {@link GameState#ENDING}), elle ne descend jamais.
+     * ventre vide ne blesse plus. Hors partie ({@link GameState#WAITING}, {@link GameState#ENDING}), elle ne descend jamais.
      */
     void setHunger(boolean enabled);
+
+    /**
+     * Où les arbres et les fruits des plantes ont le droit de s'étendre (partout au départ).
+     *
+     * @param zone vrai si ce bloc peut être occupé
+     */
+    void setGrowthZone(Predicate<Position> zone);
 
     /** La TNT s'allume dès qu'on la pose. */
     void setInstantTnt(boolean enabled);
