@@ -3,6 +3,8 @@ package fr.cubixmc.api.world;
 import fr.cubixmc.api.item.Item;
 import fr.cubixmc.api.player.CubixPlayer;
 import java.util.function.Consumer;
+import net.kyori.adventure.text.Component;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Un objet ou un animal que le jeu déplace lui-même, à chaque tick : ni gravité, ni intelligence, ni
@@ -31,6 +33,9 @@ public interface Prop {
 
     /** Rougit un instant, comme un animal blessé (sans effet sur un objet). */
     void flinch();
+
+    /** Un texte au-dessus de lui, qui le suit ({@code null} : rien). Sans effet sur un objet. */
+    void label(@Nullable Component text);
 
     boolean removed();
 

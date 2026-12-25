@@ -8,6 +8,7 @@ import fr.cubixmc.api.world.Creature;
 import fr.cubixmc.api.world.Position;
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
@@ -81,6 +82,12 @@ public interface Game {
      */
     void setSurvival(boolean enabled);
 
+    /**
+     * Les recettes de Minecraft : la grille 2 × 2 et l'établi (oui par défaut). À couper quand le jeu a
+     * ses propres recettes.
+     */
+    void setCrafting(boolean enabled);
+
     /** La pluie (pour tout le monde). */
     void setRain(boolean rain);
 
@@ -141,6 +148,9 @@ public interface Game {
     /** Le bloc à cet endroit ({@code minecraft:red_bed}). */
     String block(Position position);
 
+    /** Où en est le four posé là ; vide si personne ne l'a encore ouvert. */
+    Optional<Kiln> kiln(Position position);
+
     /** Une propriété du bloc (« lit » d'un four…), vide s'il ne l'a pas. */
     String blockProperty(Position position, String name);
 
@@ -149,6 +159,12 @@ public interface Game {
      * avec ses propriétés est accepté ({@code minecraft:chest[facing=north,type=left]}).
      */
     void setBlock(Position position, String block);
+
+    /**
+     * Change beaucoup de blocs d'un coup, en un seul envoi par morceau de monde : pour ce qui bouge en
+     * entier (une île qui dérive). Des blocs simples seulement ; rien autour ne réagit.
+     */
+    void setBlocks(Map<Position, String> blocks);
 
     /**
      * Pose un objet au sol.
