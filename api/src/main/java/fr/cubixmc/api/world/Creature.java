@@ -60,6 +60,15 @@ public interface Creature {
      */
     void setRelentless(boolean relentless);
 
+    /**
+     * Élevée par le module : elle ne pond, ne broute et ne se reproduit plus d'elle-même, et aucun
+     * joueur ne peut la nourrir à la main.
+     */
+    void setKept(boolean kept);
+
+    /** Un petit ({@code false} : un adulte). Il grandit de lui-même. */
+    void setBaby(boolean baby);
+
     void teleport(Position position);
 
     /** Le blesse ; {@code by} en est l'auteur (il compte comme son tueur). */
