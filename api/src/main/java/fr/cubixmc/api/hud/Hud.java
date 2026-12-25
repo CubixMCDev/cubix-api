@@ -47,10 +47,32 @@ public interface Hud {
     void clearPanels(CubixPlayer player);
 
     /**
+     * Une barre de soif, dix gouttes au-dessus de la nourriture (pack requis ; sans lui, rien). Ne va
+     * pas avec {@link #panels}. À rappeler quand elle change.
+     *
+     * @param level de 0 à 20, une demi-goutte par point
+     * @param raised un cran plus haut, pour laisser la place aux bulles d'air
+     */
+    void thirst(CubixPlayer player, int level, boolean raised);
+
+    void clearThirst(CubixPlayer player);
+
+    /**
      * Le message de la barre d'action. Passer par ici plutôt que {@code sendActionBar} : avec les
      * encadrés, les deux partagent la même barre.
      */
     void actionBar(CubixPlayer player, Component text);
+
+    /**
+     * Prévient le joueur de ce qu'il vient de recevoir : « +2 Planche », empilé à droite de la barre
+     * d'objets quelques secondes (dans la barre d'action sans le pack). Deux fois le même objet : la
+     * quantité s'ajoute.
+     *
+     * @param icon l'objet Minecraft ou le modèle du pack, {@code xp} ou {@code coins} ; inconnu : pas
+     *     d'image
+     * @param name du texte simple, pas un nom traduit par le client : sa largeur doit être connue
+     */
+    void gain(CubixPlayer player, String icon, Component name, int amount);
 
     /**
      * Le logo CubixMC pour ce joueur : dessiné (pixel art du pack) s'il a le pack, en texte sinon.

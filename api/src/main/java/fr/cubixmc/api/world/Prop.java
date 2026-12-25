@@ -1,5 +1,6 @@
 package fr.cubixmc.api.world;
 
+import fr.cubixmc.api.item.Item;
 import fr.cubixmc.api.player.CubixPlayer;
 import java.util.function.Consumer;
 
@@ -13,6 +14,17 @@ public interface Prop {
 
     /** Le pose là, tourné dans cette direction (0 : vers le sud). */
     void move(Position to, float yaw);
+
+    /**
+     * Donne à un animal la forme d'un modèle du pack : ceux qui l'ont ne voient plus que lui, les
+     * autres gardent l'animal. Rappelé avec un autre dessin, il change d'image : c'est ainsi qu'il
+     * s'anime. Sans effet sur un objet.
+     *
+     * @param shape l'objet qui porte le modèle, tourné vers le nord
+     * @param scale son agrandissement
+     * @param lift de combien son milieu dépasse les pieds de l'animal, en blocs
+     */
+    void shape(Item shape, float scale, double lift);
 
     /** Appelé quand un joueur le frappe. */
     void onHit(Consumer<CubixPlayer> action);

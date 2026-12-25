@@ -45,7 +45,8 @@ public interface Game {
     void setFastRegeneration(boolean enabled);
 
     /**
-     * La faim de Minecraft (allumée au départ). Coupée, la barre ne descend plus. Hors partie
+     * La faim de Minecraft (allumée au départ). Coupée, la barre ne descend plus et un
+     * ventre vide ne blesse plus. Hors partie
      * ({@link GameState#WAITING}, {@link GameState#ENDING}), elle ne descend jamais.
      */
     void setHunger(boolean enabled);

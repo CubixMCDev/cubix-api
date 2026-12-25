@@ -188,6 +188,12 @@ public interface CubixPlayer extends Audience {
     /** Sa barre de faim (0 à 20). */
     int food();
 
+    /**
+     * L'air qui lui reste, de 0 à 1 : sous l'eau, la rangée de bulles le montre. Le jeu ne compte
+     * rien lui-même et ne noie personne.
+     */
+    void setAir(double share);
+
     /** Change sa barre de faim (0 à 20) et sa saturation. */
     void setFood(int food, float saturation);
 
