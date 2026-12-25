@@ -112,6 +112,9 @@ public interface CubixPlayer extends Audience {
     /** Le propulse, en blocs par tick (comme Minecraft : 1 vers le haut fait un bond). */
     void setVelocity(double x, double y, double z);
 
+    /** Le sol bouge sous ses pieds : il suit, sans perdre son élan ni son regard. */
+    void carry(double x, double y, double z);
+
     /** Le téléporte sur ce serveur, en gardant son regard. */
     void teleport(Position position);
 
