@@ -95,6 +95,16 @@ public interface Effects {
     /** Un bloc ou un objet qui flotte là, visible de loin, que personne ne ramasse. Sur le thread de jeu. */
     Prop spawnProp(Position at, Item item);
 
+    /**
+     * Habille ces blocs d'un modèle du pack.
+     *
+     * @param blocks les blocs de la machine, déjà posés
+     * @param center le milieu du modèle
+     * @param yaw où regarde sa façade (0 : vers le sud)
+     * @param shape l'objet qui porte le modèle, façade au nord
+     */
+    Fixture spawnFixture(List<Position> blocks, Position center, float yaw, Item shape);
+
     /** Un animal sans vie propre ({@code minecraft:dolphin}), agrandi {@code scale} fois. Sur le thread de jeu. */
     Prop spawnProp(Position at, String entity, float scale);
 

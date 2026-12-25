@@ -141,6 +141,9 @@ public interface Game {
     /** Le bloc à cet endroit ({@code minecraft:red_bed}). */
     String block(Position position);
 
+    /** Une propriété du bloc (« lit » d'un four…), vide s'il ne l'a pas. */
+    String blockProperty(Position position, String name);
+
     /**
      * Pose un bloc ({@code minecraft:air} pour le retirer). Un lit retiré l'est en entier. Un état
      * avec ses propriétés est accepté ({@code minecraft:chest[facing=north,type=left]}).
