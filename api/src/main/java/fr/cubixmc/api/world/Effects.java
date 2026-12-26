@@ -108,6 +108,14 @@ public interface Effects {
     /** Un animal sans vie propre ({@code minecraft:dolphin}), agrandi {@code scale} fois. Sur le thread de jeu. */
     Prop spawnProp(Position at, String entity, float scale);
 
+    /**
+     * Change le temps qu'il fait pour ce joueur seulement, jusqu'au prochain appel ou à son départ du
+     * serveur. La brume s'arrête aux terrains déjà chargés : la redemander après une téléportation.
+     *
+     * @param strength de 0 à 1 ; à faire monter peu à peu pour la pluie, la brume vient d'un coup
+     */
+    void sky(CubixPlayer viewer, Sky sky, double strength);
+
     /** De la poussière colorée ({@code 0xAA00FF}), vue de tous. */
     void dust(Position at, int color, float size, int count, double spread);
 }
