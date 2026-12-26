@@ -31,4 +31,21 @@ public interface Npcs {
      * @param onClick appelé au clic droit, sur le thread de jeu
      */
     Npc spawnMob(Position position, float yaw, Mob mob, Component name, Consumer<CubixPlayer> onClick);
+
+    /**
+     * Fait apparaître une personne en modèles du pack : elle respire, fait le geste de son métier, regarde
+     * autour d'elle, salue qui s'approche et le suit des yeux. Sans nom au-dessus d'elle : un hologramme
+     * l'écrit dans la langue de chacun.
+     *
+     * @param position où elle se tient
+     * @param yaw son regard quand elle est seule
+     * @param model le nom de ses modèles ({@code cubix:derive/ilda}) : ce nom pour le tronc, et suivi de
+     *     {@code -tete}, {@code -bras-gauche}, {@code -bras-droit}, {@code -jambe-gauche}, {@code
+     *     -jambe-droite} pour le reste
+     * @param gesture ce qu'elle fait quand elle est seule
+     * @param other ce que voit à sa place qui n'a pas le pack (Bedrock)
+     * @param onClick appelé au clic, sur le thread de jeu
+     */
+    Npc spawnPerson(
+            Position position, float yaw, String model, Gesture gesture, Mob other, Consumer<CubixPlayer> onClick);
 }

@@ -148,6 +148,9 @@ public interface Game {
     /** Le bloc à cet endroit ({@code minecraft:red_bed}). */
     String block(Position position);
 
+    /** Une culture mûre à cet endroit : la cueillir rapporte sa récolte. */
+    boolean ripe(Position position);
+
     /** Où en est le four posé là ; vide si personne ne l'a encore ouvert. */
     Optional<Kiln> kiln(Position position);
 

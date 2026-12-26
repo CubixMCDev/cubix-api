@@ -74,6 +74,9 @@ public final class Preference<T> {
     public static final Preference<String> WELCOME =
             new Preference<>("welcome", "", List.of(""), raw -> Optional.of(raw.strip()));
 
+    /** Le plus long texte qu'on puisse garder avec {@link #note}. */
+    public static final int NOTE_LENGTH = 255;
+
     /** Toutes, dans l'ordre du menu. */
     public static final List<Preference<?>> ALL =
             List.of(FRIEND_REQUESTS, PARTY_INVITES, PRIVATE_MESSAGES, PARTY_FOLLOW, SHOW_PLAYERS, BLOOD);
@@ -88,6 +91,16 @@ public final class Preference<T> {
         this.fallback = fallback;
         this.choices = List.copyOf(choices);
         this.parser = parser;
+    }
+
+    /**
+     * Un texte qu'un module garde sur un joueur, pour tout le réseau. Hors du menu des préférences.
+     *
+     * @param key {@code module.sujet}, qui ne doit plus changer ; 64 signes au plus
+     * @see #NOTE_LENGTH
+     */
+    public static Preference<String> note(String key) {
+        return new Preference<>(key, "", List.of(""), raw -> Optional.of(raw.strip()));
     }
 
     private static Preference<Boolean> bool(String key, boolean fallback) {
