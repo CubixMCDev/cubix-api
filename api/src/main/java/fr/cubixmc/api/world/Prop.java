@@ -2,6 +2,7 @@ package fr.cubixmc.api.world;
 
 import fr.cubixmc.api.item.Item;
 import fr.cubixmc.api.player.CubixPlayer;
+import java.util.List;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
@@ -27,6 +28,14 @@ public interface Prop {
      * @param lift de combien son milieu dépasse les pieds de l'animal, en blocs
      */
     void shape(Item shape, float scale, double lift);
+
+    /**
+     * Montre ces images du pack l'une après l'autre, sans fin : de l'eau qui coule, des ailes qui battent.
+     * Seulement pour un décor ({@link Effects#spawnScenery}).
+     *
+     * @param ticks la durée de chacune
+     */
+    default void animate(List<Item> shapes, int ticks) {}
 
     /** Appelé quand un joueur le frappe. */
     void onHit(Consumer<CubixPlayer> action);

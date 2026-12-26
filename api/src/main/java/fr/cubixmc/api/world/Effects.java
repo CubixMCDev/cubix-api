@@ -105,6 +105,16 @@ public interface Effects {
      */
     Fixture spawnFixture(List<Position> blocks, Position center, float yaw, Item shape);
 
+    /**
+     * Un modèle du pack qui bouge et qu'on ne touche pas : une montgolfière, un oiseau, l'eau d'une fontaine.
+     * Sur le thread de jeu.
+     *
+     * @param at le milieu du modèle
+     * @param shape l'objet qui porte le modèle, tourné vers le nord
+     * @param scale son agrandissement
+     */
+    Prop spawnScenery(Position at, Item shape, float scale);
+
     /** Un animal sans vie propre ({@code minecraft:dolphin}), agrandi {@code scale} fois. Sur le thread de jeu. */
     Prop spawnProp(Position at, String entity, float scale);
 

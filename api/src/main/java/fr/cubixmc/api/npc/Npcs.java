@@ -3,6 +3,7 @@ package fr.cubixmc.api.npc;
 import fr.cubixmc.api.menu.Icon;
 import fr.cubixmc.api.player.CubixPlayer;
 import fr.cubixmc.api.world.Position;
+import java.util.List;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 
@@ -48,4 +49,14 @@ public interface Npcs {
      */
     Npc spawnPerson(
             Position position, float yaw, String model, Gesture gesture, Mob other, Consumer<CubixPlayer> onClick);
+
+    /**
+     * Une personne en modèles du pack, comme {@link #spawnPerson}, qui se promène : elle fait le tour de ces
+     * points sans fin, s'arrête parfois, et laisse passer qui se met devant elle.
+     *
+     * @param route au moins deux points, sans mur entre deux points qui se suivent (le dernier rejoint le
+     *     premier)
+     * @param speed en blocs par seconde
+     */
+    Npc spawnWalker(List<Position> route, double speed, String model, Mob other, Consumer<CubixPlayer> onClick);
 }

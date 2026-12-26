@@ -13,5 +13,7 @@ public enum Gesture {
     /** Elle fait sauter sa bourse et montre ses marchandises. */
     TRADE,
     /** Elle suit une route sur sa carte. */
-    READ
+    READ,
+    /** Rien : elle attend, les bras ballants. Pour qui se promène. */
+    IDLE
 }

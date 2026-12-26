@@ -21,6 +21,12 @@ public interface Realms {
     /** Le ramène au point d'apparition du serveur, hors de tout domaine. Sur le thread de jeu. */
     void toLobby(CubixPlayer player);
 
+    /**
+     * Ce que garde le domaine de ce joueur (celui de son équipage), sans l'ouvrir : pour lui montrer ses
+     * affaires au point d'apparition. Vide s'il n'en a pas. Se termine hors du thread de jeu.
+     */
+    CompletableFuture<Optional<byte[]>> saved(CubixPlayer player);
+
     /** Le marché entre les domaines de ce jeu. */
     Market market();
 
