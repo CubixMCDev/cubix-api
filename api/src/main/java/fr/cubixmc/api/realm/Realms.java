@@ -1,7 +1,9 @@
 package fr.cubixmc.api.realm;
 
 import fr.cubixmc.api.player.CubixPlayer;
+import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Les domaines de ce type de serveur. Un serveur en porte plusieurs à la fois, chacun dans sa zone du
@@ -18,4 +20,16 @@ public interface Realms {
 
     /** Le ramène au point d'apparition du serveur, hors de tout domaine. Sur le thread de jeu. */
     void toLobby(CubixPlayer player);
+
+    /** Le marché entre les domaines de ce jeu. */
+    Market market();
+
+    /**
+     * Note la valeur de ce domaine dans un classement du jeu ({@code distance}). Elle remplace
+     * l'ancienne, même plus haute. En arrière-plan, et sans effet si rien n'a changé.
+     */
+    void score(Realm realm, String board, long value);
+
+    /** Les premiers d'un classement ; à égalité, le premier arrivé. Hors du thread de jeu. */
+    CompletableFuture<List<RankedRealm>> best(String board, int limit);
 }
