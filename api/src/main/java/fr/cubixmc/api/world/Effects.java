@@ -115,6 +115,14 @@ public interface Effects {
      */
     Prop spawnScenery(Position at, Item shape, float scale);
 
+    /**
+     * Comme {@link #spawnScenery}, en plusieurs morceaux articulés. Sur le thread de jeu.
+     *
+     * @param look le modèle entier, pour Bedrock
+     * @param limbs le corps d'abord, puis ce qu'il porte
+     */
+    Figure spawnFigure(Position at, Item look, List<Limb> limbs, float scale);
+
     /** Un animal sans vie propre ({@code minecraft:dolphin}), agrandi {@code scale} fois. Sur le thread de jeu. */
     Prop spawnProp(Position at, String entity, float scale);
 

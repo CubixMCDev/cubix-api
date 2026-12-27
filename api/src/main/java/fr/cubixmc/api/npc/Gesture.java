@@ -26,6 +26,24 @@ public enum Gesture {
     DRINK,
     /** Un enfant : il sautille, les bras en l'air. */
     PLAY,
+    /** Elle balaie devant elle, le manche à deux mains. */
+    SWEEP,
+    /** Elle penche son arrosoir sur les fleurs. */
+    WATER,
+    /** Sa palette d'une main, elle peint de l'autre. */
+    PAINT,
+    /** Une ombrelle ou un lampion, qu'elle tient droit, même en marchant. */
+    PARASOL,
+    /** Elle danse ; en marchant, elle tient la main de qui la précède et de qui la suit. */
+    DANCE,
+    /** Elle frappe dans ses mains, en mesure. */
+    CHEER,
+    /** Elle joue du violon. */
+    FIDDLE,
+    /** Elle bat du tambour. */
+    DRUM,
+    /** Elle ouvre et referme son accordéon. */
+    SQUEEZE,
     /** Rien : elle attend, les bras ballants. Pour qui se promène. */
     IDLE
 }
