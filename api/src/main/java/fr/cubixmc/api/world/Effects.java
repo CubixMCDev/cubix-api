@@ -123,6 +123,9 @@ public interface Effects {
      */
     Figure spawnFigure(Position at, Item look, List<Limb> limbs, float scale);
 
+    /** Un dessin transparent, caché au départ, que seul ce joueur verra. Sur le thread de jeu. */
+    Ghost spawnGhost(CubixPlayer viewer);
+
     /** Un animal sans vie propre ({@code minecraft:dolphin}), agrandi {@code scale} fois. Sur le thread de jeu. */
     Prop spawnProp(Position at, String entity, float scale);
 

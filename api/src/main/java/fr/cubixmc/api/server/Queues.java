@@ -4,7 +4,7 @@ import fr.cubixmc.api.player.CubixPlayer;
 import java.util.Optional;
 
 /**
- * Les files d'attente des jeux (tenues par le proxy) : {@code /play <mode>} y place un joueur
+ * Les files d'attente des jeux (tenues par le proxy) : {@link CubixPlayer#play} y place un joueur
  * quand tous les serveurs sont pleins.
  */
 public interface Queues {
@@ -17,4 +17,9 @@ public interface Queues {
 
     /** Fait quitter sa file au joueur (le proxy le lui confirme). */
     void leave(CubixPlayer player);
+
+    /** Ce jeu est-il ouvert à ce joueur ? Un jeu pas encore annoncé ne se montre qu'à l'équipe. */
+    default boolean open(CubixPlayer player, String mode) {
+        return true;
+    }
 }

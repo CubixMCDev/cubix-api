@@ -34,6 +34,11 @@ public interface CubixPlayer extends Audience {
     /** Joueur Bedrock (via Geyser) : le moteur adapte alors menus et affichages. */
     boolean isBedrock();
 
+    /** Son client a chargé le pack du réseau : il voit nos dessins et nos étiquettes. */
+    default boolean hasPack() {
+        return false;
+    }
+
     /** Langue des messages : choisie par le joueur, sinon celle de son client, sinon le français. */
     Locale locale();
 
@@ -68,7 +73,7 @@ public interface CubixPlayer extends Audience {
     Hotbar hotbar();
 
     /**
-     * Cherche une partie pour lui (et son groupe s'il en est le chef), comme {@code /play <mode>} :
+     * Cherche une partie pour lui (et son groupe s'il en est le chef) :
      * le proxy l'envoie sur un serveur libre, ou le met dans la file. Il est prévenu dans sa langue
      * si le mode n'existe pas ou s'il n'est pas le chef de son groupe.
      *

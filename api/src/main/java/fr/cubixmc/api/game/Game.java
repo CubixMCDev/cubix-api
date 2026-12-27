@@ -103,6 +103,9 @@ public interface Game {
     /** Le bloc plein que ce joueur regarde, à {@code distance} blocs au plus. */
     Optional<Position> targetBlock(CubixPlayer player, double distance);
 
+    /** Comme {@link #targetBlock}, avec la case où il poserait un bloc. */
+    Optional<AimedBlock> aimedBlock(CubixPlayer player, double distance);
+
     /**
      * Le contenu du coffre posé à cet endroit (le bloc doit être un coffre) : le remplir, le vider.
      * Les deux moitiés d'un double coffre partagent le même contenu.
