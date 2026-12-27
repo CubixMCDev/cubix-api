@@ -55,8 +55,20 @@ tasks.named<JavaCompile>("compileTestJava") {
     options.errorprone.check("NullAway", CheckSeverity.OFF)
 }
 
+// Les tests Testcontainers sur le Docker d'une autre machine, quand celle-ci n'en a pas : dans
+// ~/.gradle/gradle.properties, cubix.docker.host (l'adresse du démon) et cubix.docker.ip (où
+// joindre les conteneurs).
+val dockerHost = providers.gradleProperty("cubix.docker.host")
+val dockerIp = providers.gradleProperty("cubix.docker.ip")
+
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    if (dockerHost.isPresent) {
+        environment("DOCKER_HOST", dockerHost.get())
+    }
+    if (dockerIp.isPresent) {
+        environment("TESTCONTAINERS_HOST_OVERRIDE", dockerIp.get())
+    }
     testLogging {
         events("failed", "skipped")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
