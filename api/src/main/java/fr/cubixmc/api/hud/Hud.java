@@ -78,7 +78,7 @@ public interface Hud {
      * Quelqu'un parle dans le chat : trois lignes de texte, son portrait encadré à leur gauche. Sans le pack, le
      * texte seul.
      *
-     * @param portrait le nom d'un portrait du pack ({@code resourcepack/outils/portraits.py})
+     * @param portrait le nom d'un portrait du pack (dossier de ses dessins : {@code outils/portraits.py})
      * @param text trois lignes, séparées par {@code <newline>}, de 270 pixels au plus
      */
     void say(CubixPlayer player, String portrait, Component text);
