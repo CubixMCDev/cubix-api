@@ -34,6 +34,7 @@ import org.jspecify.annotations.Nullable;
  *     pack, on voit l'objet Minecraft
  * @param uses combien de fois il sert avant de casser ; 0 pour un objet qui ne s'use pas
  * @param worn combien de fois il a déjà servi
+ * @param edible se mange, même si ce n'est pas un aliment de Minecraft
  */
 public record Item(
         String material,
@@ -47,7 +48,8 @@ public record Item(
         @Nullable String tag,
         @Nullable String model,
         int uses,
-        int worn) {
+        int worn,
+        boolean edible) {
 
     public Item {
         Objects.requireNonNull(material, "material");
@@ -64,7 +66,7 @@ public record Item(
     }
 
     public static Item of(String material, int amount) {
-        return new Item(material, amount, null, List.of(), Map.of(), null, List.of(), false, null, null, 0, 0);
+        return new Item(material, amount, null, List.of(), Map.of(), null, List.of(), false, null, null, 0, 0, false);
     }
 
     /** Est-ce cet objet ({@code minecraft:tnt}) ? */
@@ -74,29 +76,67 @@ public record Item(
 
     public Item withAmount(int newAmount) {
         return new Item(
-                material, newAmount, name, lore, enchantments, color, effects, unbreakable, tag, model, uses, worn);
+                material,
+                newAmount,
+                name,
+                lore,
+                enchantments,
+                color,
+                effects,
+                unbreakable,
+                tag,
+                model,
+                uses,
+                worn,
+                edible);
     }
 
     public Item withName(Component newName) {
         return new Item(
-                material, amount, newName, lore, enchantments, color, effects, unbreakable, tag, model, uses, worn);
+                material,
+                amount,
+                newName,
+                lore,
+                enchantments,
+                color,
+                effects,
+                unbreakable,
+                tag,
+                model,
+                uses,
+                worn,
+                edible);
     }
 
     public Item withLore(List<Component> lines) {
         return new Item(
-                material, amount, name, lines, enchantments, color, effects, unbreakable, tag, model, uses, worn);
+                material,
+                amount,
+                name,
+                lines,
+                enchantments,
+                color,
+                effects,
+                unbreakable,
+                tag,
+                model,
+                uses,
+                worn,
+                edible);
     }
 
     /** Ajoute (ou remplace) un enchantement. */
     public Item enchant(String enchantment, int level) {
         Map<String, Integer> more = new LinkedHashMap<>(enchantments);
         more.put(enchantment, level);
-        return new Item(material, amount, name, lore, more, color, effects, unbreakable, tag, model, uses, worn);
+        return new Item(
+                material, amount, name, lore, more, color, effects, unbreakable, tag, model, uses, worn, edible);
     }
 
     /** Teint une armure de cuir. */
     public Item dyed(int rgb) {
-        return new Item(material, amount, name, lore, enchantments, rgb, effects, unbreakable, tag, model, uses, worn);
+        return new Item(
+                material, amount, name, lore, enchantments, rgb, effects, unbreakable, tag, model, uses, worn, edible);
     }
 
     /** Les effets d'une potion ou d'une flèche, et sa couleur. */
@@ -113,17 +153,31 @@ public record Item(
                 tag,
                 model,
                 uses,
-                worn);
+                worn,
+                edible);
     }
 
     public Item withUnbreakable() {
-        return new Item(material, amount, name, lore, enchantments, color, effects, true, tag, model, uses, worn);
+        return new Item(
+                material, amount, name, lore, enchantments, color, effects, true, tag, model, uses, worn, edible);
     }
 
     /** Pose une marque invisible, retrouvée sur l'objet quand le joueur le jette, le range… */
     public Item tagged(String newTag) {
         return new Item(
-                material, amount, name, lore, enchantments, color, effects, unbreakable, newTag, model, uses, worn);
+                material,
+                amount,
+                name,
+                lore,
+                enchantments,
+                color,
+                effects,
+                unbreakable,
+                newTag,
+                model,
+                uses,
+                worn,
+                edible);
     }
 
     /**
@@ -132,12 +186,31 @@ public record Item(
      */
     public Item withModel(String newModel) {
         return new Item(
-                material, amount, name, lore, enchantments, color, effects, unbreakable, tag, newModel, uses, worn);
+                material,
+                amount,
+                name,
+                lore,
+                enchantments,
+                color,
+                effects,
+                unbreakable,
+                tag,
+                newModel,
+                uses,
+                worn,
+                edible);
+    }
+
+    /** Se mange, quel que soit l'objet Minecraft : le jeu dit ensuite ce qu'il rend. */
+    public Item withEdible() {
+        return new Item(
+                material, amount, name, lore, enchantments, color, effects, unbreakable, tag, model, uses, worn, true);
     }
 
     /** Casse après tant d'usages, au lieu de ce que prévoit Minecraft. L'objet doit être un outil. */
     public Item withUses(int newUses) {
-        return new Item(material, amount, name, lore, enchantments, color, effects, false, tag, model, newUses, worn);
+        return new Item(
+                material, amount, name, lore, enchantments, color, effects, false, tag, model, newUses, worn, edible);
     }
 
     /** Usé de {@code points} de plus ; {@code null} : il a cassé. Un objet qui ne s'use pas reste le même. */
@@ -159,6 +232,7 @@ public record Item(
                         tag,
                         model,
                         uses,
-                        worn + points);
+                        worn + points,
+                        edible);
     }
 }
