@@ -19,6 +19,14 @@ public interface Prop {
     void move(Position to, float yaw);
 
     /**
+     * Comme {@link #move(Position, float)}, penché vers le bas ({@code pitch} positif) ou vers le haut : un
+     * oiseau qui plonge, un dauphin qui saute. Seulement pour un décor ; les autres restent à plat.
+     */
+    default void move(Position to, float yaw, float pitch) {
+        move(to, yaw);
+    }
+
+    /**
      * Donne à un animal la forme d'un modèle du pack : ceux qui l'ont ne voient plus que lui, les
      * autres gardent l'animal. Rappelé avec un autre dessin, il change d'image : c'est ainsi qu'il
      * s'anime. Sans effet sur un objet.
@@ -37,7 +45,7 @@ public interface Prop {
      */
     default void animate(List<Item> shapes, int ticks) {}
 
-    /** Appelé quand un joueur le frappe. */
+    /** Appelé quand un joueur le frappe ; un décor se touche aussi d'un clic droit. */
     void onHit(Consumer<CubixPlayer> action);
 
     /** Rougit un instant, comme un animal blessé (sans effet sur un objet). */

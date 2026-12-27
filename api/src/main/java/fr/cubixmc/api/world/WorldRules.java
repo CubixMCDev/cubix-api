@@ -50,4 +50,7 @@ public interface WorldRules {
      * ({@code 0} : le lever du soleil, {@code 13000} : la tombée de la nuit).
      */
     void startDayCycle(long ticks);
+
+    /** Fait-il nuit en ce moment ? */
+    boolean night();
 }

@@ -22,6 +22,12 @@ public interface Realms {
     void toLobby(CubixPlayer player);
 
     /**
+     * Ce joueur abandonne son domaine et en reçoit un neuf, sans prix ni délai. Sans effet s'il n'est pas
+     * administrateur.
+     */
+    void restart(CubixPlayer player);
+
+    /**
      * Ce que garde le domaine de ce joueur (celui de son équipage), sans l'ouvrir : pour lui montrer ses
      * affaires au point d'apparition. Vide s'il n'en a pas. Se termine hors du thread de jeu.
      */

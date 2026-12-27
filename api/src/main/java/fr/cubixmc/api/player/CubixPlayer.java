@@ -265,6 +265,16 @@ public interface CubixPlayer extends Audience {
     /** La couleur de son nom au-dessus de sa tête et dans la liste des joueurs (son équipe). */
     void setNameColor(@Nullable NamedTextColor color);
 
+    /**
+     * L'assied là, tourné de ce côté ; il se relève en s'accroupissant, et se retrouve où il était.
+     *
+     * @param seat le dessus du siège
+     */
+    void sit(Position seat, float yaw);
+
+    /** Il est assis ({@link #sit}) ou monté sur quelque chose. */
+    boolean sitting();
+
     /** Ouvre un coffre partagé (ferme son menu). */
     void openStorage(Storage storage);
 }
