@@ -25,6 +25,17 @@ public interface Npc {
      */
     default void walk(List<Position> path, double speed, Runnable arrived) {}
 
+    /**
+     * Elle court le long de ce chemin sans regarder où elle va, comme un enfant. Si quelqu'un, personnage ou
+     * joueur, se trouve sur sa route, elle lui rentre dedans et s'arrête là.
+     *
+     * @param crashed au choc, à la place de {@code arrived} : au jeu de la faire tomber ({@link #tumble})
+     */
+    default void dash(List<Position> path, double speed, Runnable arrived, Runnable crashed) {}
+
+    /** Elle s'est cognée : elle tombe assise, étourdie, puis se relève. {@code up} : une fois debout. */
+    default void tumble(Runnable up) {}
+
     /** Elle s'assied là, tournée de ce côté : {@code seat} est le dessus du siège. */
     default void sit(Position seat, float yaw) {}
 

@@ -36,6 +36,9 @@ public interface PlayerInventory {
 
     void setArmor(ArmorSlot slot, @Nullable Item item);
 
+    /** La case tenue en main (0 à 8). */
+    int heldSlot();
+
     /** L'objet tenu en main. */
     Optional<Item> mainHand();
 

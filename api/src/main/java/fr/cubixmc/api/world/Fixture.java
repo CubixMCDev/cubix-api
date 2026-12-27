@@ -1,6 +1,7 @@
 package fr.cubixmc.api.world;
 
 import fr.cubixmc.api.item.Item;
+import java.util.List;
 import net.kyori.adventure.text.Component;
 import org.jspecify.annotations.Nullable;
 
@@ -36,6 +37,17 @@ public interface Fixture {
 
     /** Montre ceci sous ce nom, à la place de ce qui y était ({@code null} : rien). Vu de tous. */
     void part(String name, @Nullable Part part);
+
+    /**
+     * Un geste d'une pièce, compté depuis sa place.
+     *
+     * @param tilt penchée vers la droite de qui regarde la façade, en degrés
+     * @param ticks le temps qu'elle met à y arriver
+     */
+    record Move(double right, double up, double front, double tilt, int ticks) {}
+
+    /** Joue ces gestes l'un après l'autre ; ils remplacent ceux qu'elle jouait encore. */
+    void play(String name, List<Move> moves);
 
     /** Elle réagit : un petit sursaut, pour qui voit le modèle. */
     void pulse();
