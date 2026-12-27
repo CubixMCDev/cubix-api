@@ -9,6 +9,7 @@ public final class ItemDropEvent implements CubixEvent, Cancellable {
     private final CubixPlayer player;
     private final Item item;
     private boolean cancelled;
+    private boolean taken;
 
     public ItemDropEvent(CubixPlayer player, Item item) {
         this.player = player;
@@ -21,6 +22,15 @@ public final class ItemDropEvent implements CubixEvent, Cancellable {
 
     public Item item() {
         return item;
+    }
+
+    /** L'objet quitte le joueur, mais rien ne tombe : le module en fait ce qu'il veut. */
+    public void takeOver() {
+        taken = true;
+    }
+
+    public boolean isTaken() {
+        return taken;
     }
 
     @Override
