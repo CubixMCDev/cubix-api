@@ -18,6 +18,11 @@ public interface Queues {
     /** Fait quitter sa file au joueur (le proxy le lui confirme). */
     void leave(CubixPlayer player);
 
+    /** Ce jeu est-il ouvert à tous ? Faux tant qu'il n'a pas ouvert, même pour l'équipe. */
+    default boolean launched(String mode) {
+        return true;
+    }
+
     /** Ce jeu est-il ouvert à ce joueur ? Un jeu pas encore annoncé ne se montre qu'à l'équipe. */
     default boolean open(CubixPlayer player, String mode) {
         return true;
