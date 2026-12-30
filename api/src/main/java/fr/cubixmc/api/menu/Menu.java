@@ -2,6 +2,7 @@ package fr.cubixmc.api.menu;
 
 import fr.cubixmc.api.player.CubixPlayer;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -62,6 +63,18 @@ public final class Menu {
      */
     public record Tab(Icon icon, boolean selected, Consumer<CubixPlayer> open) {}
 
+    /**
+     * Une section de la page : un titre et ce qu'elle contient.
+     *
+     * @param title son titre, dans la langue du joueur ({@link Component#empty()} : rangée à part, sans titre)
+     * @param slots les cases du coffre qui en font partie
+     */
+    public record Section(Component title, List<Integer> slots) {
+        public Section {
+            slots = List.copyOf(slots);
+        }
+    }
+
     private final Component title;
     private final int rows;
     private final Map<Integer, Button> buttons;
@@ -72,6 +85,9 @@ public final class Menu {
     private final boolean grid;
     private final @Nullable Paging paging;
     private final List<Tab> tabs;
+    private final List<Section> sections;
+    private final Component about;
+    private final List<List<Integer>> filters;
 
     private Menu(
             Component title,
@@ -83,8 +99,14 @@ public final class Menu {
             @Nullable String illustration,
             @Nullable Paging paging,
             boolean grid,
-            List<Tab> tabs) {
+            List<Tab> tabs,
+            List<Section> sections,
+            Component about,
+            List<List<Integer>> filters) {
         this.tabs = List.copyOf(tabs);
+        this.sections = List.copyOf(sections);
+        this.about = about;
+        this.filters = List.copyOf(filters);
         this.grid = grid;
         this.paging = paging;
         this.title = title;
@@ -160,6 +182,21 @@ public final class Menu {
         return tabs;
     }
 
+    /** Les sections de la page, vide si ce menu n'en a pas (voir {@link Builder#section}). */
+    public List<Section> sections() {
+        return sections;
+    }
+
+    /** Les cases qui choisissent ce que montre ce menu, par rangée (voir {@link Builder#filters}). */
+    public List<List<Integer>> filters() {
+        return filters;
+    }
+
+    /** Ce que dit ce menu de lui-même, vide s'il ne dit rien (voir {@link Builder#about}). */
+    public Component about() {
+        return about;
+    }
+
     /** Les cases à l'intérieur d'un cadre ({@link Builder#border}) : ce qu'il reste pour une liste. */
     public static List<Integer> inner(int rows) {
         List<Integer> slots = new ArrayList<>();
@@ -194,6 +231,9 @@ public final class Menu {
         private boolean grid;
         private @Nullable Paging paging;
         private List<Tab> tabs = List.of();
+        private final List<Section> sections = new ArrayList<>();
+        private Component about = Component.empty();
+        private final List<List<Integer>> filters = new ArrayList<>();
 
         private Builder(Component title, int rows) {
             this.title = title;
@@ -281,7 +321,30 @@ public final class Menu {
         }
 
         /**
-         * L'illustration à gauche de ce menu chez les joueurs Bedrock ({@code familiers},
+         * Ces cases choisissent ce que montre ce menu : un niveau, une sorte, un rayon. Celle qui
+         * brille est choisie. Chez les joueurs Bedrock, elles deviennent des onglets en haut de la
+         * page ; à partir de six, une colonne de catégories.
+         */
+        public Builder filters(int... slots) {
+            return filters(Arrays.stream(slots).boxed().toList());
+        }
+
+        public Builder filters(List<Integer> slots) {
+            filters.add(List.copyOf(slots));
+            return this;
+        }
+
+        /**
+         * Une ou deux phrases qui présentent ce menu, à côté de son illustration chez les joueurs
+         * Bedrock. Une information du menu (une case sans action, sur la première ligne) les remplace.
+         */
+        public Builder about(Component text) {
+            this.about = text;
+            return this;
+        }
+
+        /**
+         * L'illustration en haut de la page de ce menu chez les joueurs Bedrock ({@code familiers},
          * {@code peche}…). Sans elle, celle qui va avec {@link #art}.
          */
         public Builder illustration(String name) {
@@ -338,8 +401,42 @@ public final class Menu {
             return this;
         }
 
+        /**
+         * Range des cases sous un titre, dans l'ordre des appels. Seuls les joueurs Bedrock le voient :
+         * leurs menus sont des pages. Une case vide ne compte pas, et une section sans bouton ne se
+         * montre pas ; ce qui n'est dans aucune section vient à la fin.
+         *
+         * <pre>{@code
+         * Menu.builder(title, 4)
+         *         .section(text(Messages.GAMES), 10, 12, 14)
+         *         .section(text(Messages.COMMUNITY), 19, 21)
+         * }</pre>
+         */
+        public Builder section(Component sectionTitle, int... slots) {
+            return section(sectionTitle, Arrays.stream(slots).boxed().toList());
+        }
+
+        /** Comme {@link #section(Component, int...)}, avec une liste de cases. */
+        public Builder section(Component sectionTitle, List<Integer> slots) {
+            sections.add(new Section(sectionTitle, slots));
+            return this;
+        }
+
         public Menu build() {
-            return new Menu(title, rows, buttons, onClose, backSlot, art, illustration, paging, grid, tabs);
+            return new Menu(
+                    title,
+                    rows,
+                    buttons,
+                    onClose,
+                    backSlot,
+                    art,
+                    illustration,
+                    paging,
+                    grid,
+                    tabs,
+                    sections,
+                    about,
+                    filters);
         }
     }
 }

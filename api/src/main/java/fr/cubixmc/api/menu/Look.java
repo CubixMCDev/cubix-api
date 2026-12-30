@@ -3,8 +3,9 @@ package fr.cubixmc.api.menu;
 import org.jspecify.annotations.Nullable;
 
 /**
- * La forme d'un bouton chez les joueurs Bedrock, dont les menus sont dessinés par le pack : une
- * carte de joueur, une récompense du pass, un bouton du bas… Les joueurs Java gardent le coffre.
+ * La forme d'un bouton chez les joueurs Bedrock, dont les menus sont de vraies pages : une
+ * présentation illustrée, un réglage, une récompense du pass, un bouton du bas… Sans elle, un bouton
+ * est une ligne de la page. Les joueurs Java gardent le coffre.
  *
  * <pre>{@code
  * Icon.of("minecraft:emerald", shop).withLook(Look.of(Look.Place.ASIDE));
@@ -24,8 +25,15 @@ public record Look(Place place, State state, @Nullable String badge, int percent
         FOOTER,
         /** En bas à droite : l'action principale du menu (un seul bouton). */
         ASIDE,
-        /** Sur toute la largeur, pour un menu encore vide. */
+        /** Au milieu de la page, pour un menu encore vide. */
         NOTICE,
+        /**
+         * Un jeu : une présentation sur toute la largeur, avec son illustration
+         * ({@link Icon#withIllustration}), son texte et un bouton « Jouer ».
+         */
+        GAME,
+        /** Une rubrique mise en avant : comme un jeu, avec un bouton « Voir ». */
+        FEATURE,
         /** Un réglage : son nom à gauche, son interrupteur à droite. */
         SETTING,
         /** Un joueur dans une liste : sa tête, son nom, où il est. */

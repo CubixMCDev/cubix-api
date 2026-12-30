@@ -135,8 +135,8 @@ public record Icon(
     }
 
     /**
-     * Fait de ce bouton une carte illustrée chez les joueurs Bedrock : une grande image avec son nom
-     * en dessous. Le nom est celui d'une illustration du pack ({@code rush}, {@code familiers}…). Les
+     * Donne une illustration à ce bouton chez les joueurs Bedrock : une vignette à côté de son nom, ou
+     * une grande image pour une présentation ({@link Look.Place#GAME}). Le nom est celui d'une illustration du pack ({@code rush}, {@code familiers}…). Les
      * joueurs Java gardent l'icône.
      */
     public Icon withIllustration(String newIllustration) {
