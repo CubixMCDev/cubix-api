@@ -35,11 +35,11 @@ public interface Hotbar {
     void clearAll();
 
     /**
-     * Sur Bedrock, la case 9 devient un gros bouton « Actions », à droite d'une barre de huit cases : le
-     * toucher, ou choisir la case 9, lance ceci. L'objet qu'elle porte reste là, caché. {@link #clearAll}
-     * la rend à la barre. Sans effet sur Java.
+     * Sur Bedrock, la case 9 devient un gros bouton « Actions », à droite d'une barre de huit cases. Elle
+     * se choisit et s'utilise comme une autre : c'est l'objet qu'elle porte qui agit, au clic.
+     * {@link #clearAll} la rend à la barre. Sans effet sur Java.
      */
-    void actions(Consumer<CubixPlayer> onUse);
+    void bigButton();
 
     /** Sélectionne la case tenue en main (0 à 8). */
     void select(int slot);
