@@ -37,6 +37,7 @@ public interface Hotbar {
     /**
      * Sur Bedrock, la case 9 devient un gros bouton « Actions », à droite d'une barre de huit cases. Elle
      * se choisit et s'utilise comme une autre : c'est l'objet qu'elle porte qui agit, au clic.
+     * Il n'en sort pas : ni déplacé, ni jeté, même posé par {@link CubixPlayer#inventory()}.
      * {@link #clearAll} la rend à la barre. Sans effet sur Java.
      */
     void bigButton();
