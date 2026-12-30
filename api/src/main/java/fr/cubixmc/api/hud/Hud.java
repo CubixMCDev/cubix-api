@@ -47,8 +47,8 @@ public interface Hud {
     void clearPanels(CubixPlayer player);
 
     /**
-     * Une barre de soif, dix gouttes au-dessus de la nourriture (pack requis ; sans lui, rien). Ne va
-     * pas avec {@link #panels}. À rappeler quand elle change.
+     * Une barre de soif, dix gouttes au-dessus de la nourriture (pack requis, ou Bedrock ; sinon rien).
+     * Ne va pas avec {@link #panels}. À rappeler quand elle change.
      *
      * @param level de 0 à 20, une demi-goutte par point
      * @param raised un cran plus haut, pour laisser la place aux bulles d'air
