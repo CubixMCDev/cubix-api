@@ -20,7 +20,7 @@ public interface Prop {
 
     /**
      * Comme {@link #move(Position, float)}, penché vers le bas ({@code pitch} positif) ou vers le haut : un
-     * oiseau qui plonge, un dauphin qui saute. Seulement pour un décor ; les autres restent à plat.
+     * oiseau qui plonge, un dauphin qui saute. Un objet, lui, reste à plat.
      */
     default void move(Position to, float yaw, float pitch) {
         move(to, yaw);

@@ -16,4 +16,10 @@ public interface Figure extends Prop {
      * @param ticks le temps d'une pose à la suivante
      */
     void play(List<List<Bend>> poses, int ticks);
+
+    /**
+     * Ce qu'il fait, par un numéro propre à ce modèle (de 0 à 104). Bedrock ne suit pas les poses : son
+     * pack a ses mouvements à lui, et ce numéro choisit lequel.
+     */
+    default void pose(int number) {}
 }

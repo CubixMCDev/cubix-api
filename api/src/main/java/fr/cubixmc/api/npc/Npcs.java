@@ -23,6 +23,15 @@ public interface Npcs {
     Npc spawn(Position position, Icon look, Component name, Consumer<CubixPlayer> onClick);
 
     /**
+     * Pareil, avec ce que voit Bedrock, qui montre mal une tête portée.
+     *
+     * @param bedrock un modèle du pack ({@code cubix:derive/socle/coffre})
+     */
+    default Npc spawn(Position position, Icon look, String bedrock, Component name, Consumer<CubixPlayer> onClick) {
+        return spawn(position, look, name, onClick);
+    }
+
+    /**
      * Fait apparaître une créature qui sert de personnage (un marchand) : immobile, invulnérable,
      * muette, insensible aux explosions.
      *
