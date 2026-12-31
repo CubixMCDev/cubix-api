@@ -33,6 +33,12 @@ public interface Realms {
      */
     CompletableFuture<Optional<byte[]>> saved(CubixPlayer player);
 
+    /**
+     * Le domaine de ce joueur (celui de son équipage), sans l'ouvrir : son nom, son équipage, ses droits. Fermé,
+     * il n'a pas d'endroit : son origine ne veut rien dire. Vide s'il n'en a pas. Se termine hors du thread de jeu.
+     */
+    CompletableFuture<Optional<Realm>> home(CubixPlayer player);
+
     /** Le marché entre les domaines de ce jeu. */
     Market market();
 

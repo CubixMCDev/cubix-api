@@ -148,4 +148,7 @@ public interface Effects {
 
     /** De la poussière colorée ({@code 0xAA00FF}), vue de tous. */
     void dust(Position at, int color, float size, int count, double spread);
+
+    /** La même, vue de ce joueur seulement. */
+    void dust(CubixPlayer viewer, Position at, int color, float size, int count, double spread);
 }
