@@ -55,6 +55,14 @@ public interface Hud {
      */
     void thirst(CubixPlayer player, int level, boolean raised);
 
+    /**
+     * Avec la barre de soif : ce qui tient encore au ventre, un contour doré sur les gigots de la barre de
+     * faim, comme la saturation de Minecraft. {@link #clearThirst} l'efface aussi.
+     *
+     * @param level de 0 à 20, un demi-gigot par point
+     */
+    void reserve(CubixPlayer player, int level);
+
     void clearThirst(CubixPlayer player);
 
     /**
