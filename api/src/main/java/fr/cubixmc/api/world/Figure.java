@@ -22,4 +22,12 @@ public interface Figure extends Prop {
      * pack a ses mouvements à lui, et ce numéro choisit lequel.
      */
     default void pose(int number) {}
+
+    /**
+     * Le penche par-dessus ses poses, comme une bête qui prend un virage.
+     *
+     * @param most pour chaque morceau, combien il tourne au plus ; le reste du {@link Bend} ne compte pas
+     * @param side de -1, tout à gauche, à 1, tout à droite
+     */
+    default void lean(List<Bend> most, float side) {}
 }
