@@ -151,6 +151,12 @@ public interface Game {
     /** Le bloc à cet endroit ({@code minecraft:red_bed}). */
     String block(Position position);
 
+    /**
+     * Jusqu'où monte le bloc de cet endroit, depuis son bas : 1 pour un bloc entier ou une dalle haute, 0,5
+     * pour une demi-dalle, 0 pour ce qu'on traverse (l'air, l'eau, une fleur).
+     */
+    double height(Position position);
+
     /** Une culture mûre à cet endroit : la cueillir rapporte sa récolte. */
     boolean ripe(Position position);
 

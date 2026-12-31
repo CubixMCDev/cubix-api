@@ -45,6 +45,14 @@ public interface Prop {
      */
     default void animate(List<Item> shapes, int ticks) {}
 
+    /**
+     * Il a sa propre lumière, comme une lanterne : il ne sera jamais plus sombre que ça, même la nuit.
+     * Seulement pour un décor ({@link Effects#spawnScenery}).
+     *
+     * @param level de 0 (aucune) à 15
+     */
+    default void glow(int level) {}
+
     /** Appelé quand un joueur le frappe ; un décor se touche aussi d'un clic droit. */
     void onHit(Consumer<CubixPlayer> action);
 

@@ -58,6 +58,15 @@ public interface Effects {
      */
     Bobber castBobber(CubixPlayer owner, double power);
 
+    /**
+     * Comme {@link #castBobber}, mais c'est un modèle du pack qui part, au bout d'une vraie corde tenue par le
+     * joueur : un grappin. Il tient toujours une canne à pêche, habillée autrement par le pack.
+     *
+     * @param shape l'objet qui porte le modèle, le nez vers le nord, sa corde attachée à l'arrière
+     * @param scale son agrandissement
+     */
+    Bobber castGrapple(CubixPlayer owner, double power, Item shape, float scale);
+
     /** Un éclair, sans dégâts ni feu. */
     void lightning(Position at);
 
