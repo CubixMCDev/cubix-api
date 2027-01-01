@@ -30,6 +30,15 @@ public interface Sidebar {
      */
     void showBlocks(Component title, List<List<Component>> blocks);
 
+    /**
+     * Comme {@link #showBlocks}, mais en colonne sur la droite de l'écran pour qui a le pack, un encadré par
+     * bloc, au lieu d'une seule ligne en haut : pour un jeu où l'on a le temps de lire. « Nom : valeur » met la
+     * valeur à droite ; une ligne en gras est un titre.
+     */
+    default void showColumn(Component title, List<List<Component>> blocks) {
+        showBlocks(title, blocks);
+    }
+
     /** Retire la barre. */
     void hide();
 

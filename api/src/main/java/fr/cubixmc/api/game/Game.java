@@ -106,11 +106,17 @@ public interface Game {
     /** Comme {@link #targetBlock}, avec la case où il poserait un bloc. */
     Optional<AimedBlock> aimedBlock(CubixPlayer player, double distance);
 
+    /** Comment se poserait cet objet, là où regarde ce joueur ; vide : ce n'est pas un bloc, ou il ne vise rien. */
+    Optional<Placement> placement(CubixPlayer player, String material, double distance);
+
     /**
      * Le contenu du coffre posé à cet endroit (le bloc doit être un coffre) : le remplir, le vider.
      * Les deux moitiés d'un double coffre partagent le même contenu.
      */
     Storage chest(Position position);
+
+    /** Le contenu des coffres et tonneaux déjà remplis à {@code radius} blocs au plus, les plus proches d'abord. */
+    List<Storage> chests(Position center, double radius);
 
     /** Pose la tête de ce joueur (avec son visage) à cet endroit. */
     void setPlayerHead(Position position, CubixPlayer owner);
