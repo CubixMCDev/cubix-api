@@ -39,6 +39,17 @@ public interface Sidebar {
         showBlocks(title, blocks);
     }
 
+    /**
+     * La même colonne, avec ce qu'il y a à faire en ce moment : pour qui a le pack sur Java, un panneau en
+     * haut au milieu de l'écran.
+     *
+     * @param focus une ou deux lignes ; celles qui sont aussi dans {@code blocks} ne sont pas répétées en
+     *     colonne. Une ligne seule peut prendre la largeur des deux.
+     */
+    default void showColumn(Component title, List<List<Component>> blocks, List<Component> focus) {
+        showColumn(title, blocks);
+    }
+
     /** Retire la barre. */
     void hide();
 
