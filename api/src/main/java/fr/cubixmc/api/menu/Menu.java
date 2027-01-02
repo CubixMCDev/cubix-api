@@ -83,6 +83,7 @@ public final class Menu {
     private final @Nullable String art;
     private final @Nullable String illustration;
     private final boolean grid;
+    private final boolean window;
     private final @Nullable Paging paging;
     private final List<Tab> tabs;
     private final List<Section> sections;
@@ -99,6 +100,7 @@ public final class Menu {
             @Nullable String illustration,
             @Nullable Paging paging,
             boolean grid,
+            boolean window,
             List<Tab> tabs,
             List<Section> sections,
             Component about,
@@ -108,6 +110,7 @@ public final class Menu {
         this.about = about;
         this.filters = List.copyOf(filters);
         this.grid = grid;
+        this.window = window;
         this.paging = paging;
         this.title = title;
         this.rows = rows;
@@ -160,6 +163,11 @@ public final class Menu {
     /** La place des boutons compte (voir {@link Builder#grid}). */
     public boolean grid() {
         return grid;
+    }
+
+    /** Se montre dans une fenêtre illustrée (voir {@link Builder#window}). */
+    public boolean window() {
+        return window;
     }
 
     /** Le fond dessiné par le pack, s'il en a un à lui (voir {@link Builder#art}). */
@@ -229,6 +237,7 @@ public final class Menu {
         private @Nullable String art;
         private @Nullable String illustration;
         private boolean grid;
+        private boolean window;
         private @Nullable Paging paging;
         private List<Tab> tabs = List.of();
         private final List<Section> sections = new ArrayList<>();
@@ -393,6 +402,20 @@ public final class Menu {
         }
 
         /**
+         * Chez les joueurs Java qui ont le pack, une fenêtre illustrée au lieu d'un coffre : des cartes pour les
+         * boutons {@link Look.Place#FEATURE} et {@link Look.Place#GAME} (quatre par page, leur illustration en
+         * grand), des cases sur deux colonnes pour les autres, le gros bouton {@link Look.Place#ASIDE} et ceux du
+         * bas {@link Look.Place#FOOTER}, une barre {@link Look.Place#PROGRESS}. {@link #about} s'écrit dessous.
+         * Ailleurs, rien ne change : une page sur Bedrock, un coffre sans le pack.
+         *
+         * <p>Un clic y est toujours un clic gauche, et fermer la fenêtre ne se sait qu'un peu après.
+         */
+        public Builder window() {
+            this.window = true;
+            return this;
+        }
+
+        /**
          * Des onglets en haut du menu, pour passer d'un menu principal à l'autre. Seuls les joueurs
          * Bedrock les voient : un coffre Java n'a pas la place.
          */
@@ -433,6 +456,7 @@ public final class Menu {
                     illustration,
                     paging,
                     grid,
+                    window,
                     tabs,
                     sections,
                     about,

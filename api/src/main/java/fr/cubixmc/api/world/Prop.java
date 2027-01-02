@@ -53,6 +53,12 @@ public interface Prop {
      */
     default void glow(int level) {}
 
+    /**
+     * La place où on peut le toucher, en blocs, depuis son pied ; à dire avant {@link #onHit}. Seulement pour
+     * un décor ({@link Effects#spawnScenery}).
+     */
+    default void reach(float width, float height) {}
+
     /** Appelé quand un joueur le frappe ; un décor se touche aussi d'un clic droit. */
     void onHit(Consumer<CubixPlayer> action);
 

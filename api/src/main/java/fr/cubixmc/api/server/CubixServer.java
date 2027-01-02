@@ -11,6 +11,7 @@ import fr.cubixmc.api.progress.Progress;
 import fr.cubixmc.api.rank.Rank;
 import fr.cubixmc.api.realm.Realms;
 import fr.cubixmc.api.social.Social;
+import fr.cubixmc.api.vote.Votes;
 import fr.cubixmc.api.world.Effects;
 import fr.cubixmc.api.world.WorldRules;
 import java.util.Collection;
@@ -56,6 +57,9 @@ public interface CubixServer {
 
     /** La récompense du jour. */
     DailyRewards dailyRewards();
+
+    /** Les votes reçus sur les sites. */
+    Votes votes();
 
     /** Le pass de combat. */
     BattlePass battlePass();
